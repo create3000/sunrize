@@ -45,7 +45,6 @@ module .exports = class MaterialsLibrary extends LibraryPane
          .appendTo (this .#list);
 
       this .#physicalButton = $("<input>")
-         .attr ("title", _("Requires an EnvironmentLight node."))
          .attr ("type", "checkbox")
          .attr ("id", "use-physical-material")
          .prop ("checked", this .config .global .convertToPhysical)
@@ -53,10 +52,16 @@ module .exports = class MaterialsLibrary extends LibraryPane
          .appendTo (buttons);
 
       $("<label></label>")
-         .attr ("title", _("Requires an EnvironmentLight node."))
          .attr ("for", "use-physical-material")
-         .text (_("Create Physical Material"))
+         .text (_("Create Physical Material*"))
          .appendTo (buttons);
+
+      const hint = $("<li></li>")
+         .appendTo (this .#list);
+
+      $("<small></small>")
+         .text (_("* Requires an EnvironmentLight node."))
+         .appendTo (hint);
 
       // Materials
 
