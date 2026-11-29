@@ -2771,7 +2771,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
    static moveNodesToTarget (executionContext, layerNode, nodes, targetPosition, targetNormal, sourcePosition, sourceNormal, moveCenter, undoManager = UndoManager .shared)
    {
       const
-         [values, bbox] = this .getModelMatricesAndBBoxes (executionContext, layerNode, nodes, true),
+         [values, bbox] = this .getModelMatricesAndBBoxes (executionContext, layerNode, nodes),
          bboxCenter     = bbox .center;
 
       if (moveCenter)
@@ -3033,7 +3033,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
     * @param {boolean} addSelf
     * @returns {Array<Matrix4>}
     */
-   static getModelMatrices (executionContext, layerNode, node, addSelf, visible)
+   static getModelMatrices (executionContext, layerNode, node, addSelf)
    {
       node = node .valueOf ();
 
@@ -3041,7 +3041,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
          hierarchies   = Traverse .find (executionContext, node, Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES),
          modelMatrices = [ ];
 
-      HIERARCHY: for (const hierarchy of hierarchies)
+      for (const hierarchy of hierarchies)
       {
          const modelMatrix = new X3D .Matrix4 ();
 
@@ -3057,9 +3057,6 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
                if (object !== layerNode)
                   continue;
             }
-
-            if (visible && object .getType () .includes (X3D .X3DConstants .X3DBoundedObject) && !object ._visible .getValue ())
-               continue HIERARCHY;
 
             if (!object .getType () .includes (X3D .X3DConstants .X3DTransformMatrix3DNode))
                continue;

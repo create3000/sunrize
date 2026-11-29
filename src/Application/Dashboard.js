@@ -189,9 +189,10 @@ module .exports = class Dashboard extends Interface
             viewpointNode    = this .browser .getActiveViewpoint (),
             straighten       = this .browser .getBrowserOption ("StraightenHorizon");
 
-         const [, bbox] = Editor .getModelMatricesAndBBoxes (executionContext, layerNode, nodes, true);
+         const [values, bbox] = Editor .getModelMatricesAndBBoxes (executionContext, layerNode, nodes);
 
-         viewpointNode .lookAtBBox ({ layerNode, bbox, straighten });
+         if (values .length)
+            viewpointNode .lookAtBBox ({ layerNode, bbox, straighten });
       }
       else
       {
