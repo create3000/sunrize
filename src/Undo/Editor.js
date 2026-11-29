@@ -3038,7 +3038,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
       node = node .valueOf ();
 
       const
-         hierarchies   = Traverse .find (executionContext, node, Traverse .ROOT_NODES),
+         hierarchies   = Traverse .find (executionContext, node, Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES),
          modelMatrices = [ ];
 
       HIERARCHY: for (const hierarchy of hierarchies)
