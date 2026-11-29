@@ -62,7 +62,7 @@ module .exports = class Dashboard extends Interface
 
       this .viewSelectedButton = $("<span></span>")
          .addClass ("material-symbols-outlined")
-         .attr ("title", _("Look at selected objects."))
+         .attr ("title", _("Look at selected objects in active layer."))
          .text ("center_focus_strong")
          .appendTo (this .toolbar)
          .on ("click", () => this .viewAll (true));
