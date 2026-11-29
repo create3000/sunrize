@@ -353,9 +353,11 @@ async function initialize ()
 {
    const tool = await transform .getValue () .addTool () .getToolInstance ();
 
+   Browser .addRoute (this, "selected",   tool, "selected");
    Browser .addRoute (tool, "activeTool", this, "activeTool");
    Browser .addRoute (tool, "isActive",   this, "active");
 
+   tool .selected      = selected;
    tool .undo          = false;
    tool .tools         = new MFString ("TRANSLATE", "ROTATE");
    tool .centerDisplay = false;
@@ -363,7 +365,7 @@ async function initialize ()
    tool .bboxDisplay   = false;
 }
 
-async function set_selected ()
+function set_selected ()
 {
    material .emissiveColor = selected
       ? new SFColor (0.1, 0.1, 0.1)
@@ -373,10 +375,6 @@ async function set_selected ()
    minFrontTransform .visible = selected && minFrontDisplay;
    maxBackTransform  .visible = selected && maxBackDisplay;
    maxFrontTransform .visible = selected && maxFrontDisplay;
-
-   const tool = await transform .getValue () .addTool () .getToolInstance ();
-
-   tool .selected = selected;
 }
 
 let changing = false;
@@ -424,8 +422,10 @@ async function set_minBackTime ()
 
    const tool = await minBackTransform .getValue () .addTool () .getToolInstance ();
 
+   Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_minBackActive");
 
+   tool .selected      = selected;
    tool .group         = "NONE";
    tool .undo          = false;
    tool .tools         = new MFString ("TRANSLATE");
@@ -495,8 +495,10 @@ async function set_minFrontTime ()
 
    const tool = await minFrontTransform .getValue () .addTool () .getToolInstance ();
 
+   Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_minFrontActive");
 
+   tool .selected      = selected;
    tool .group         = "NONE";
    tool .undo          = false;
    tool .tools         = new MFString ("TRANSLATE");
@@ -566,8 +568,10 @@ async function set_maxBackTime ()
 
    const tool = await maxBackTransform .getValue () .addTool () .getToolInstance ();
 
+   Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_maxBackActive");
 
+   tool .selected      = selected;
    tool .group         = "NONE";
    tool .undo          = false;
    tool .tools         = new MFString ("TRANSLATE");
@@ -637,8 +641,10 @@ async function set_maxFrontTime ()
 
    const tool = await maxFrontTransform .getValue () .addTool () .getToolInstance ();
 
+   Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_maxFrontActive");
 
+   tool .selected      = selected;
    tool .group         = "NONE";
    tool .undo          = false;
    tool .tools         = new MFString ("TRANSLATE");
