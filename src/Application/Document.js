@@ -1406,7 +1406,7 @@ module .exports = class Document extends Interface
          parent     = tool ?? parentNode .getExecutionContext () .getOuterNode () ?? parentNode,
          node       = parent .isPrivate () ? hit .shapeNode : parent;
 
-      outlineEditor .expandTo (node, { expandObject: true, expandInlineNodes: true, expandAll: false });
+      outlineEditor .expandTo (node, { expandObject: true, expandInlineNodes: true });
 
       let elements = outlineEditor .sceneGraph .find (`.node[node-id=${node .getId ()}]`);
 

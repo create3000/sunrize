@@ -219,7 +219,7 @@ module .exports = class Dashboard extends Interface
          nodes         = hierarchy [direction] ();
 
       for (const node of nodes)
-         outlineEditor .expandTo (node, { expandObject: true, expandAll: true });
+         outlineEditor .expandTo (node, { expandObject: true });
 
       const elements = nodes .map (node => outlineEditor .sceneGraph
          .find (`:is(.node, .imported-node.instance)[node-id="${node .getId ()}"]`));

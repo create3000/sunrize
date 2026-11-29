@@ -3990,7 +3990,7 @@ module .exports = class OutlineView extends Interface
    {
       const id = node .getId ();
 
-      this .expandTo (node, { expandObject: true, expandInlineNodes: true, expandAll: true });
+      this .expandTo (node, { expandObject: true, expandInlineNodes: true });
 
       const elements = Array .from (this .sceneGraph .find (`.node[node-id=${id}], .imported-node[node-id=${id}]`));
 
@@ -4008,7 +4008,7 @@ module .exports = class OutlineView extends Interface
       elements [0] ?.scrollIntoView ({ block: "center", inline: "start", behavior: "smooth" });
    }
 
-   expandTo (object, { expandExternProtoDeclarations = false, expandInlineNodes = false, expandPrototypeInstances = false, expandObject = false, expandAll = false } = { })
+   expandTo (object, { expandExternProtoDeclarations = false, expandInlineNodes = false, expandPrototypeInstances = false, expandObject = false} = { })
    {
       let flags = Traverse .NONE;
 
@@ -4028,16 +4028,16 @@ module .exports = class OutlineView extends Interface
 
       flags |= Traverse .IMPORTED_NODES;
 
-      if (this .expandToFlags (object, flags, expandObject, expandAll))
+      if (this .expandToFlags (object, flags, expandObject))
          return;
 
       if (!(object instanceof X3D .X3DImportedNodeInstance))
          return;
 
-      this .expandToFlags (object .getImportedNode (), flags, expandObject, expandAll);
+      this .expandToFlags (object .getImportedNode (), flags, expandObject);
    }
 
-   expandToFlags (object, flags, expandObject, expandAll)
+   expandToFlags (object, flags, expandObject)
    {
       for (const hierarchy of this .executionContext .find (object, flags))
       {
@@ -4048,9 +4048,6 @@ module .exports = class OutlineView extends Interface
             hierarchy .pop ();
 
          this .expandHierarchy (hierarchy, this .sceneGraph, this .executionContext);
-
-         if (!expandAll)
-            return true;
       }
 
       return false;

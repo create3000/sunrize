@@ -129,7 +129,7 @@
     "x_ite-sog-parser": "^2.2.0",
     "x_ite-spz-parser": "^2.2.0",
     "x_ite-vrml1-parser": "^1.1.0",
-    "x3d-traverse": "^3.1.0"
+    "x3d-traverse": "^3.1.2"
   },
   "allowScripts": {
     "electron-winstaller@5.4.4": true,
