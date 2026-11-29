@@ -1464,9 +1464,9 @@ module .exports = class Document extends Interface
          executionContext = this .browser .currentScene,
          layerNode        = this .browser .getActiveLayer (),
          nodes            = selection .nodes,
-         [, bbox]         = Editor .getModelMatricesAndBBoxes (executionContext, layerNode, nodes);
+         [values, bbox]   = Editor .getModelMatricesAndBBoxes (executionContext, layerNode, nodes);
 
-      if (!bbox .size .norm ())
+      if (!values .length)
          return;
 
       UndoManager .shared .beginUndo (_("Center SnapTarget in Selection"));
