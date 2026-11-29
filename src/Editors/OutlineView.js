@@ -3239,29 +3239,21 @@ module .exports = class OutlineView extends Interface
    {
       this .deselectAll ();
 
-      const
-         hierarchy = require ("../Application/Hierarchy"),
-         elements  = this .sceneGraph .find ("> .root-nodes > ul > li[node-id]");
-
-      hierarchy .target (this .executionContext);
+      const elements  = this .sceneGraph .find ("> .root-nodes > ul > li[node-id]");
 
       for (const element of elements)
          this .selectNodeElement ($(element), { add: true });
    }
 
-   deselectAll ({ target = true } = { })
+   deselectAll ()
    {
       const
          selection = require ("../Application/Selection"),
-         hierarchy = require ("../Application/Hierarchy"),
          nodes     = this .sceneGraph .find (".primary, .selected");
 
       nodes .removeClass (["primary", "manually", "selected"]);
 
       selection .clear ();
-
-      if (target)
-         hierarchy .clear ();
 
       // Prevent update tree view.
 
@@ -3579,15 +3571,15 @@ module .exports = class OutlineView extends Interface
          add     = event .shiftKey || event .metaKey;
 
       if (element .is (".node, .imported-node"))
-         this .selectNodeElement (element, { add, target: true });
+         this .selectNodeElement (element, { add });
 
       else if (element .is (".externproto, .proto, .exported-node"))
-         this .selectPrimaryElement (element, { add, target: true });
+         this .selectPrimaryElement (element, { add });
    }
 
    #changing = false;
 
-   selectNodeElement (element, { add = false, target = false } = { })
+   selectNodeElement (element, { add = false } = { })
    {
       if (!element .is (".node, .imported-node"))
          return;
@@ -3597,7 +3589,6 @@ module .exports = class OutlineView extends Interface
 
       const
          selection        = require ("../Application/Selection"),
-         hierarchy        = require ("../Application/Hierarchy"),
          selected         = element .hasClass ("manually"),
          selectedElements = this .sceneGraph .find (".primary, .selected"),
          node             = this .getNode (element),
@@ -3628,18 +3619,9 @@ module .exports = class OutlineView extends Interface
          }
 
          if (elements .filter (".manually") .length)
-         {
-            if (target)
-               hierarchy .target (node);
-
             selection .add (node);
-            hierarchy .add (node);
-         }
          else
-         {
             selection .remove (node);
-            hierarchy .remove (node);
-         }
       }
       else
       {
@@ -3647,11 +3629,7 @@ module .exports = class OutlineView extends Interface
          element .addClass (["primary", "manually"]);
          elements .addClass ("selected");
 
-         if (target)
-            hierarchy .target (node);
-
          selection .set (node);
-         hierarchy .set (node);
       }
 
       // Prevent update tree view.
@@ -3661,14 +3639,10 @@ module .exports = class OutlineView extends Interface
       this .browser .nextFrame () .then (() => this .#changing = false);
    }
 
-   selectPrimaryElement (element, { add = false, target = false } = { })
+   selectPrimaryElement (element, { add = false } = { })
    {
       if (!this .isEditable (element))
          return;
-
-      const
-         hierarchy = require ("../Application/Hierarchy"),
-         node      = this .getNode (element);
 
       if (!add)
          this .sceneGraph .find (".manually") .removeClass ("manually");
@@ -3676,11 +3650,6 @@ module .exports = class OutlineView extends Interface
       this .sceneGraph .find (".primary") .removeClass ("primary");
 
       element .addClass (["primary", "manually"]);
-
-      if (target)
-         hierarchy .target (node);
-
-      hierarchy .add (node);
    }
 
    selectField (event)
@@ -4000,7 +3969,7 @@ module .exports = class OutlineView extends Interface
       for (const [i, element] of elements .entries ())
       {
          if ($(element) .is (".node, .imported-node"))
-            this .selectNodeElement ($(element), { add: add || i > 0, target: true });
+            this .selectNodeElement ($(element), { add: add || i > 0 });
       }
 
       // Scroll element into view.

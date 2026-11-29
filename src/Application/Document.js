@@ -1425,7 +1425,7 @@ module .exports = class Document extends Interface
       elements = Array .from (elements);
 
       for (const [i, element] of elements .entries ())
-         outlineEditor .selectNodeElement ($(element), { add: (event .shiftKey || event .metaKey) || i > 0, target: true });
+         outlineEditor .selectNodeElement ($(element), { add: event .shiftKey || i > 0 });
 
       // Scroll element into view.
 

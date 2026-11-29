@@ -60,32 +60,6 @@ module .exports = class Dashboard extends Interface
 
       $("<span></span>") .addClass ("separator") .appendTo (this .toolbar);
 
-      const hierarchy = require ("./Hierarchy");
-
-      this .upButton = $("<span></span>")
-         .addClass (["material-symbols-outlined", "fill", "disabled"])
-         .attr ("title", _("Select parent node(s)."))
-         .css ("rotate", "-90deg")
-         .css ("scale", "1 1.2")
-         .css ("margin", "-2px 0 -6px 0")
-         .text ("play_arrow")
-         .appendTo (this .toolbar)
-         .on ("click", () => this .selectParent ());
-
-      this .downButton = $("<span></span>")
-         .addClass (["material-symbols-outlined", "fill", "disabled"])
-         .attr ("title", _("Select child node(s)."))
-         .css ("rotate", "90deg")
-         .css ("scale", "1 1.2")
-         .css ("margin", "-6px 0 -2px 0")
-         .text ("play_arrow")
-         .appendTo (this .toolbar)
-         .on ("click", () => this .selectChild ());
-
-      hierarchy .addInterest (this, () => this .onHierarchy ());
-
-      $("<span></span>") .addClass ("separator") .appendTo (this .toolbar);
-
       this .viewSelectedButton = $("<span></span>")
          .addClass ("material-symbols-outlined")
          .attr ("title", _("Look at selected objects."))
@@ -199,60 +173,6 @@ module .exports = class Dashboard extends Interface
          this .volumeButton .text ("volume_down");
       else
          this .volumeButton .text ("volume_up");
-   }
-
-   selectParent ()
-   {
-      this .selectHierarchy ("up");
-   }
-
-   selectChild ()
-   {
-      this .selectHierarchy ("down");
-   }
-
-   selectHierarchy (direction)
-   {
-      const
-         hierarchy     = require ("./Hierarchy"),
-         outlineEditor = this .document .sidebar .outlineEditor,
-         nodes         = hierarchy [direction] ();
-
-      for (const node of nodes)
-         outlineEditor .expandTo (node, { expandObject: true });
-
-      const elements = nodes .map (node => outlineEditor .sceneGraph
-         .find (`:is(.node, .imported-node.instance)[node-id="${node .getId ()}"]`));
-
-      outlineEditor .deselectAll ({ target: false });
-
-      for (const element of elements)
-      {
-         if (element .is (".node"))
-            outlineEditor .selectNodeElement (element, { add: true });
-
-         else if (element .is (".imported-node.instance"))
-            outlineEditor .selectPrimaryElement (element, { add: true });
-      }
-
-      // Scroll element into view.
-
-      elements [0] ?.[0] ?.scrollIntoView ({ block: "center", inline: "start", behavior: "smooth" });
-   }
-
-   onHierarchy ()
-   {
-      const hierarchy = require ("./Hierarchy");
-
-      if (hierarchy .canUp ())
-         this .upButton .removeClass ("disabled");
-      else
-         this .upButton .addClass ("disabled");
-
-      if (hierarchy .canDown ())
-         this .downButton .removeClass ("disabled");
-      else
-         this .downButton .addClass ("disabled");
    }
 
    viewAll (selected)
