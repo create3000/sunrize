@@ -2923,10 +2923,14 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
                case X3D .X3DConstants .HAnimHumanoid:
                case X3D .X3DConstants .X3DTransformNode:
                {
-                  const matrix = node .getMatrix () .copy ()
-                     .multRight (localSnapMatrix);
+                  const translation = localSnapMatrix
+                     .multVecMatrix (node ._translation .getValue () .copy ());
 
-                  this .setMatrixWithCenter (node, matrix, undefined, undoManager);
+                  const rotation = X3D .Rotation4 .fromMatrix (localSnapMatrix
+                     .submatrix .multLeft (node ._rotation .getValue () .getMatrix ()));
+
+                  this .setFieldValue (executionContext, node, node ._translation, translation, undoManager);
+                  this .setFieldValue (executionContext, node, node ._rotation,    rotation,    undoManager);
                   break;
                }
                case X3D .X3DConstants .X3DViewpointNode:
