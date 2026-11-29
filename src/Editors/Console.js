@@ -216,6 +216,8 @@ module .exports = class Console extends Interface
       text .get (0) .scrollIntoView (this .#scrollOptions);
 
       this .findElements (text, this .currentElement, false);
+
+      return text;
    }
 
    addSplitter ()
@@ -326,7 +328,11 @@ module .exports = class Console extends Interface
       const id = `download-item-${md5 (filePath)}`;
 
       if (!$(`#${id}`) .length)
-         this .addMessage ("info", "", 0, $(`<span id="${id}"></span>`));
+      {
+         const message = this .addMessage ("info", "", 0, $(`<span id="${id}"></span>`));
+
+         setTimeout (() => message .get (0) .scrollIntoView (), 0);
+      }
 
       switch (state)
       {
