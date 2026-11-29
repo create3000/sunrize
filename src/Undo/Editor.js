@@ -2771,7 +2771,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
    static moveNodesToTarget (executionContext, layerNode, nodes, targetPosition, targetNormal, sourcePosition, sourceNormal, moveCenter, undoManager = UndoManager .shared)
    {
       const
-         [values, bbox] = this .getModelMatricesAndBBoxes (executionContext, layerNode, nodes),
+         [values, bbox] = this .getModelMatricesAndBBoxes (layerNode, nodes),
          bboxCenter     = bbox .center;
 
       if (moveCenter)
@@ -2959,7 +2959,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
     * @param {Array<X3DNode>} nodes
     * @returns {[Map<X3DNode,Box3[]>,Box3]}
     */
-   static getModelMatricesAndBBoxes (executionContext, layerNode, nodes, visible)
+   static getModelMatricesAndBBoxes (layerNode, nodes)
    {
       const
          values = new Map (),
@@ -2969,7 +2969,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
       {
          const
             innerNode     = $.try (() => node .getInnerNode ()),
-            modelMatrices = this .getModelMatrices (executionContext, layerNode, node, false, visible);
+            modelMatrices = this .getModelMatrices (layerNode, node, false);
 
          if (!innerNode)
             continue;
@@ -3033,12 +3033,12 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
     * @param {boolean} addSelf
     * @returns {Array<Matrix4>}
     */
-   static getModelMatrices (executionContext, layerNode, node, addSelf)
+   static getModelMatrices (layerNode, node, addSelf)
    {
       node = node .valueOf ();
 
       const
-         hierarchies   = Traverse .find (executionContext, node, Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES),
+         hierarchies   = Traverse .find (layerNode, node, Traverse .ROOT_NODES | Traverse .VISIBLE_NODES | Traverse .CLONED_NODES),
          modelMatrices = [ ];
 
       for (const hierarchy of hierarchies)
@@ -3051,12 +3051,6 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
                continue;
 
             object = object .getValue ();
-
-            if (object .getType () .includes (X3D .X3DConstants .X3DLayerNode))
-            {
-               if (object !== layerNode)
-                  continue;
-            }
 
             if (!object .getType () .includes (X3D .X3DConstants .X3DTransformMatrix3DNode))
                continue;
