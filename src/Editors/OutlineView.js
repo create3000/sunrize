@@ -248,7 +248,7 @@ module .exports = class OutlineView extends Interface
       child .find (".jstree-node")
          .wrapInner ("<div class=\"item no-select\"/>")
          .find (".item")
-         .append ("<div class=\"route-curves-wrapper\"><canvas class=\"route-curves\"></canvas></div>");
+         .append ("<canvas class=\"route-curves\"></canvas>");
 
       // Connect actions.
 
@@ -812,7 +812,7 @@ module .exports = class OutlineView extends Interface
       child .find (".jstree-node")
          .wrapInner ("<div class=\"item no-select\"/>")
          .find (".item")
-         .append ("<div class=\"route-curves-wrapper\"><canvas class=\"route-curves\"></canvas></div>");
+         .append ("<canvas class=\"route-curves\"></canvas>");
 
       child .find (".field .name, .field .icon, .special .name, .special .icon")
          .on ("click", this .selectField .bind (this));
@@ -2330,7 +2330,7 @@ module .exports = class OutlineView extends Interface
       child .find (".jstree-node")
          .wrapInner ("<div class=\"item no-select\"/>")
          .find (".item")
-         .append ("<div class=\"route-curves-wrapper\"><canvas class=\"route-curves\"></canvas></div>");
+         .append ("<canvas class=\"route-curves\"></canvas>");
 
       // Connect actions.
 
@@ -2413,7 +2413,7 @@ module .exports = class OutlineView extends Interface
       child .find (".jstree-node")
          .wrapInner ("<div class=\"item no-select\"/>")
          .find (".item")
-         .append ("<div class=\"route-curves-wrapper\"><canvas class=\"route-curves\"></canvas></div>");
+         .append ("<canvas class=\"route-curves\"></canvas>");
 
       // Connect actions.
 
@@ -2513,7 +2513,7 @@ module .exports = class OutlineView extends Interface
       child .find (".jstree-node")
          .wrapInner ("<div class=\"item no-select\"/>")
          .find (".item")
-         .append ("<div class=\"route-curves-wrapper\"><canvas class=\"route-curves\"></canvas></div>");
+         .append ("<canvas class=\"route-curves\"></canvas>");
 
       this .connectFieldActions (child);
 
@@ -2626,7 +2626,9 @@ module .exports = class OutlineView extends Interface
       child .find (".jstree-node")
          .wrapInner ("<div class=\"item no-select\"/>")
          .find (".item")
-         .append ("<div class=\"route-curves-wrapper\"><canvas class=\"route-curves route-value\"></canvas></div>");
+         .append ("<canvas class=\"route-curves\"></canvas>");
+
+      child .find (`.${type}-value .route-curves`) .addClass ("route-value");
 
       this .connectFieldActions (child);
 
