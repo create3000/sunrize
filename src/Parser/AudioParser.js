@@ -5,6 +5,7 @@ const
    url  = require ("url"),
    path = require ("path");
 
+
 class AudioParser extends X3D .X3DParser
 {
    constructor (scene)
@@ -12,23 +13,23 @@ class AudioParser extends X3D .X3DParser
       super (scene);
    }
 
-   getEncoding ()
+   static getEncoding ()
    {
       return "ARRAY_BUFFER";
    }
 
-   setInput ()
-   { }
-
-   isValid ()
+   static isValid (input, scene)
    {
-      const worldURL = new URL (this .getScene () .worldURL);
+      const worldURL = new URL (scene .worldURL);
 
       if (!worldURL .pathname .match (/\.(?:mp3|wav|oga|ogg)$/i))
          return;
 
       return true;
    }
+
+   setInput ()
+   { }
 
    parseIntoScene (resolve, reject)
    {

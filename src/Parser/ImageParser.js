@@ -12,23 +12,23 @@ class ImageParser extends X3D .X3DParser
       super (scene);
    }
 
-   getEncoding ()
+   static getEncoding ()
    {
       return "ARRAY_BUFFER";
    }
 
-   setInput (input)
-   { }
-
-   isValid ()
+   static isValid (input, scene)
    {
-      const worldURL = new URL (this .getScene () .worldURL);
+      const worldURL = new URL (scene .worldURL);
 
       if (!worldURL .pathname .match (/\.(?:png|jpg|jpeg|gif|webp|ktx2)$/i))
          return;
 
       return true;
    }
+
+   setInput ()
+   { }
 
    parseIntoScene (resolve, reject)
    {

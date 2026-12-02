@@ -12,23 +12,23 @@ class VideoParser extends X3D .X3DParser
       super (scene);
    }
 
-   getEncoding ()
+   static getEncoding ()
    {
       return "ARRAY_BUFFER";
    }
 
-   setInput ()
-   { }
-
-   isValid ()
+   static isValid (input, scene)
    {
-      const worldURL = new URL (this .getScene () .worldURL);
+      const worldURL = new URL (scene .worldURL);
 
       if (!worldURL .pathname .match (/\.(?:mp4|webm|ogv)$/i))
          return;
 
       return true;
    }
+
+   setInput ()
+   { }
 
    parseIntoScene (resolve, reject)
    {
