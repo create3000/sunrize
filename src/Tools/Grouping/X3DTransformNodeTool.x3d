@@ -13,8 +13,8 @@
     <unit category='angle' name='degree' conversionFactor='0.017453292519943295'/>
     <meta name='created' content='Fri, 29 Aug 2014 13:13:27 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
-    <meta name='generator' content='Sunrize X3D Editor V2.7.2, https://create3000.github.io/sunrize/'/>
-    <meta name='modified' content='Fri, 27 Nov 2026 22:51:55 GMT'/>
+    <meta name='generator' content='Sunrize X3D Editor V2.8.1, https://create3000.github.io/sunrize/'/>
+    <meta name='modified' content='Tue, 08 Dec 2026 22:53:58 GMT'/>
   </head>
   <Scene>
     <ExternProtoDeclare name='BooleanSwitch' url='"BooleanSwitch.x3d#BooleanSwitch"'>
@@ -662,7 +662,7 @@
               </IS>
               <ProtoInstance name='BooleanSwitch' DEF='CenterLine'>
                 <fieldValue name='children'>
-                  <Shape DEF='_1'
+                  <Shape
                       castShadow='false'>
                     <Appearance DEF='CenterLineStyle'>
                       <LineProperties
