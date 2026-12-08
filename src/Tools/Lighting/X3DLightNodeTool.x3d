@@ -6,7 +6,7 @@
     <component name='Layout' level='2'/>
     <component name='Navigation' level='2'/>
     <component name='Scripting' level='1'/>
-    <component name='Shaders' level='1'/>
+    <component name='Sunrize' level='1'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Fri, 01 Aug 2014 17:41:58 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
@@ -15,9 +15,6 @@
     <meta name='modified' content='Fri, 27 Nov 2026 23:06:09 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-      <field accessType='inputOutput' type='SFBool' name='instanced'/>
-    </ExternProtoDeclare>
     <ProtoDeclare name='X3DLightNodeTool'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFBool' name='selected'/>
@@ -58,13 +55,12 @@
                         <Appearance DEF='_7'>
                           <LineProperties
                               linewidthScaleFactor='2'/>
-                          <Material DEF='_8'
+                          <ToolMaterial DEF='_8'
                               ambientIntensity='0.1'
                               diffuseColor='1 1 1'
                               specularColor='0.8 0.8 0.8'
                               emissiveColor='0.67 0.67 0.67'
                               shininess='1'/>
-                          <ProtoInstance name='ToolShader' DEF='_9' containerField='shaders'/>
                         </Appearance>
                         <IndexedLineSet
                             coordIndex='0, 1, -1, 2, 3, -1, 4, 5, -1, 6, 7, -1, 8, 9, -1, 10, 11, -1, 12, 13, -1, 14, 15, -1, 16, 17, -1'>
@@ -78,8 +74,7 @@
                       <Shape
                           castShadow='false'>
                         <Appearance DEF='_10'>
-                          <Material USE='_8'/>
-                          <ProtoInstance name='ToolShader' USE='_9' containerField='shaders'/>
+                          <ToolMaterial USE='_8'/>
                         </Appearance>
                         <Box/>
                       </Shape>
@@ -222,13 +217,12 @@
                         <Appearance>
                           <LineProperties
                               linewidthScaleFactor='2'/>
-                          <Material
+                          <ToolMaterial
                               ambientIntensity='0.1'
                               diffuseColor='1 1 1'
                               specularColor='0.8 0.8 0.8'
                               emissiveColor='0.67 0.67 0.67'
                               shininess='1'/>
-                          <ProtoInstance name='ToolShader' containerField='shaders'/>
                         </Appearance>
                         <IndexedLineSet
                             coordIndex='0, 1, -1, 2, 3, -1, 4, 5, -1, 6, 7, -1, 8, 9, -1, 10, 11, -1, 12, 13, -1, 14, 15, -1, 16, 17, -1'>
@@ -290,7 +284,7 @@
             <Transform USE='TransformTool'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <Material USE='_8'/>
+            <ToolMaterial USE='_8'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='cone'>
             <Transform USE='Cone'/>

@@ -208,6 +208,13 @@ module .exports = class Document extends Interface
       await this .browser .loadComponents (this .browser .getProfile ("Full"),
                                            this .browser .getComponent ("X_ITE"));
 
+      // Add nodes to Sunrize component.
+
+      const Sunrize = new X3D .ComponentInfo ("Sunrize", 1, "Sunrize Component", Package .homepage);
+
+      this .browser .addSupportedComponent (Sunrize);
+      this .browser .addConcreteNode (require ("../Components/Sunrize/ToolMaterial"));
+
       // Modify nodes.
 
       this .browser .updateConcreteNode (require ("../Components/Grouping/StaticGroup"));

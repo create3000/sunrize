@@ -53,6 +53,7 @@ module .exports = class NodesLibrary extends LibraryPane
       // Get supported nodes.
 
       const nodes = [... this .browser .getConcreteNodes ()]
+         .filter (node => node .componentInfo .name !== "Sunrize")
          .sort ((a, b) => a .typeName .localeCompare (b .typeName))
          .sort ((a, b) => a .componentInfo .name .localeCompare (b .componentInfo .name));
 

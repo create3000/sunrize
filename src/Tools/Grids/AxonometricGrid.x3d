@@ -3,6 +3,7 @@
 <X3D profile='Interchange' version='4.0' xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance' xsd:noNamespaceSchemaLocation='http://www.web3d.org/specifications/x3d-4.0.xsd'>
   <head>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <unit category='angle' name='degree' conversionFactor='0.017453292519943295'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Tue, 05 Aug 2014 20:06:52 GMT'/>
@@ -12,7 +13,6 @@
     <meta name='modified' content='Sat, 29 Jun 2024 10:49:53 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'/>
     <ProtoDeclare name='AxonometricGrid'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFVec3f' name='translation'/>
@@ -43,14 +43,13 @@
             <Shape DEF='HexagonPlane'
                 castShadow='false'>
               <Appearance>
-                <Material DEF='Material2'
+                <ToolMaterial DEF='Material2'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='color'/>
                     <connect nodeField='transparency' protoField='transparency'/>
                   </IS>
-                </Material>
-                <ProtoInstance name='ToolShader' DEF='_999' containerField='shaders'/>
+                </ToolMaterial>
               </Appearance>
               <IndexedFaceSet
                   coordIndex='0, 1, 2, 3, 4, 5, -1'>
@@ -64,14 +63,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance>
-                <Material DEF='MajorMaterial'
+                <ToolMaterial DEF='MajorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='majorLineColor'/>
                     <connect nodeField='transparency' protoField='majorLineTransparency'/>
                   </IS>
-                </Material>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                </ToolMaterial>
               </Appearance>
               <IndexedLineSet DEF='MajorGrid_2'>
                 <Coordinate/>
@@ -81,14 +79,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance>
-                <Material DEF='MinorMaterial'
+                <ToolMaterial DEF='MinorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='lineColor'/>
                     <connect nodeField='transparency' protoField='lineTransparency'/>
                   </IS>
-                </Material>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                </ToolMaterial>
               </Appearance>
               <IndexedLineSet DEF='MinorGrid_3'>
                 <Coordinate/>
@@ -102,8 +99,7 @@
                     pointSizeScaleFactor='6'
                     pointSizeMinValue='6'
                     pointSizeMaxValue='6'/>
-                <Material USE='MajorMaterial'/>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                <ToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <PointSet DEF='MajorPoints_4'>
                 <Coordinate/>
@@ -117,8 +113,7 @@
                     pointSizeScaleFactor='4'
                     pointSizeMinValue='4'
                     pointSizeMaxValue='4'/>
-                <Material USE='MinorMaterial'/>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                <ToolMaterial USE='MinorMaterial'/>
               </Appearance>
               <PointSet DEF='MinorPoints_5'>
                 <Coordinate/>

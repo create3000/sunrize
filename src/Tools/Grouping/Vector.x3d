@@ -4,6 +4,7 @@
   <head>
     <component name='Geometry2D' level='2'/>
     <component name='Layout' level='2'/>
+    <component name='Sunrize' level='1'/>
     <component name='X_ITE' level='1'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Sun, 03 Aug 2014 14:43:17 GMT'/>
@@ -13,8 +14,6 @@
     <meta name='modified' content='Tue, 21 Nov 2023 15:58:46 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-    </ExternProtoDeclare>
     <ScreenGroup DEF='Vector'>
       <Transform
           rotation='1 0 0 1.5708'>
@@ -24,9 +23,8 @@
           <Shape
               castShadow='false'>
             <Appearance DEF='_1'>
-              <Material
+              <ToolMaterial
                   diffuseColor='0.8 0.8 0.16'/>
-              <ProtoInstance name='ToolShader' DEF='_2' containerField='shaders'/>
               <DepthMode DEF='_4'
                   depthRange='0 0.01'/>
             </Appearance>
@@ -75,9 +73,8 @@
             <Shape
                 castShadow='false'>
               <Appearance DEF='_3'>
-                <Material
+                <ToolMaterial
                     emissiveColor='1 0.2 0.2'/>
-                <ProtoInstance name='ToolShader' USE='_2' containerField='shaders'/>
                 <DepthMode USE='_4'/>
               </Appearance>
               <Circle2D

@@ -5,6 +5,7 @@
     <component name='Layout' level='2'/>
     <component name='PointingDeviceSensor' level='1'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Tue, 05 Aug 2014 20:06:52 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
@@ -27,8 +28,6 @@
       <field accessType='inputOutput' type='SFColor' name='majorLineColor'/>
       <field accessType='inputOutput' type='SFFloat' name='majorLineTransparency'/>
       <field accessType='initializeOnly' type='SFBool' name='solid'/>
-    </ExternProtoDeclare>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
     </ExternProtoDeclare>
     <ProtoDeclare name='GridTool'>
       <ProtoInterface>
@@ -94,9 +93,8 @@
                     <Shape
                         castShadow='false'>
                       <Appearance DEF='_11'>
-                        <Material
+                        <ToolMaterial
                             diffuseColor='1 0.7 0'/>
-                        <ProtoInstance name='ToolShader' containerField='shaders'/>
                       </Appearance>
                       <Sphere/>
                     </Shape>

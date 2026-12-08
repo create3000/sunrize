@@ -3,6 +3,7 @@
 <X3D profile='Interchange' version='4.0' xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance' xsd:noNamespaceSchemaLocation='http://www.web3d.org/specifications/x3d-4.0.xsd'>
   <head>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <meta name='created' content='Mon, 14 Aug 2023 12:10:25 GMT'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='creator' content='Holger Seelig'/>
@@ -11,8 +12,6 @@
     <meta name='modified' content='Wed, 31 Jan 2024 23:21:37 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-    </ExternProtoDeclare>
     <ProtoDeclare name='X3DEnvironmentalSensorNodeTool'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFBool' name='selected'/>
@@ -37,13 +36,12 @@
             <Shape
                 castShadow='false'>
               <Appearance>
-                <Material DEF='BoxMaterial'
+                <ToolMaterial DEF='BoxMaterial'
                     ambientIntensity='0'
                     diffuseColor='0.2 0.2 0.2'
                     emissiveColor='0.0875 0.25 0.175'
                     shininess='0'
                     transparency='0.5'/>
-                <ProtoInstance name='ToolShader' containerField='shaders'/>
               </Appearance>
               <Box
                   size='1 1 1'
@@ -74,7 +72,7 @@
           <field accessType='inputOutput' type='SFString' name='activeTool'/>
           <field accessType='inputOutput' type='SFBool' name='active'/>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <Material USE='BoxMaterial'/>
+            <ToolMaterial USE='BoxMaterial'/>
           </field>
           <field accessType='inputOutput' type='SFNode' name='transform'>
             <Transform USE='TransformTool'/>

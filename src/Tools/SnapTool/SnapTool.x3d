@@ -4,6 +4,7 @@
   <head>
     <component name='Layout' level='2'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Mon, 12 Oct 2015 11:18:05 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
@@ -12,8 +13,6 @@
     <meta name='modified' content='Mon, 04 Mar 2024 18:31:11 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-    </ExternProtoDeclare>
     <ProtoDeclare name='SnapTool'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFString' name='type' value='SNAP_TARGET'/>
@@ -36,9 +35,8 @@
                 <Shape
                     castShadow='false'>
                   <Appearance DEF='_3'>
-                    <Material DEF='TargetMaterial'
+                    <ToolMaterial DEF='TargetMaterial'
                         diffuseColor='0.8 0.8 0.16'/>
-                    <ProtoInstance name='ToolShader' containerField='shaders'/>
                   </Appearance>
                   <Cone/>
                 </Shape>
@@ -91,14 +89,14 @@
             <Appearance USE='_3'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='sourceMaterial'>
-            <Material DEF='SourceMaterial'
+            <ToolMaterial DEF='SourceMaterial'
                 diffuseColor='0.16 0.8 0.377278'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='targetMaterial'>
-            <Material USE='TargetMaterial'/>
+            <ToolMaterial USE='TargetMaterial'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='snapMaterial'>
-            <Material DEF='SnapMaterial'
+            <ToolMaterial DEF='SnapMaterial'
                 diffuseColor='0.8 0.16 0.795555'/>
           </field>
           <IS>

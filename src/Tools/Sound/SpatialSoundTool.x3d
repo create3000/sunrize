@@ -6,6 +6,7 @@
     <component name='Layout' level='2'/>
     <component name='Navigation' level='2'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <unit category='angle' name='degree' conversionFactor='0.017453292519943295'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Thu, 18 Feb 2016 08:47:54 GMT'/>
@@ -14,9 +15,6 @@
     <meta name='modified' content='Fri, 27 Nov 2026 22:32:47 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-      <field accessType='inputOutput' type='SFBool' name='instanced'/>
-    </ExternProtoDeclare>
     <ExternProtoDeclare name='BooleanSwitch' url='"../Grouping/BooleanSwitch.x3d"'>
       <field accessType='inputOutput' type='SFBool' name='whichChoice'/>
       <field accessType='inputOutput' type='SFBool' name='visible'/>
@@ -155,10 +153,9 @@ function eventsProcessed ()
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='_2'>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0.2705882 0.2705882 0.2705882'
                           specularColor='0.8627451 0.8588235 0.8588235'/>
-                      <ProtoInstance name='ToolShader' containerField='shaders'/>
                     </Appearance>
                     <Cone
                         bottom='false'
@@ -188,10 +185,9 @@ function eventsProcessed ()
                     <Appearance>
                       <LineProperties DEF='_5'
                           linewidthScaleFactor='1'/>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 0 0'
                           emissiveColor='0.619608 0.184314 0.184314'/>
-                      <ProtoInstance name='ToolShader' DEF='_13' containerField='shaders'/>
                     </Appearance>
                     <ProtoInstance name='SoundCone' DEF='_7' containerField='geometry'>
                       <fieldValue name='dimension' value='40'/>
@@ -205,10 +201,9 @@ function eventsProcessed ()
                       castShadow='false'>
                     <Appearance>
                       <LineProperties USE='_5'/>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 0 0'
                           emissiveColor='1 0.301961 0.301961'/>
-                      <ProtoInstance name='ToolShader' USE='_13' containerField='shaders'/>
                     </Appearance>
                     <ProtoInstance name='SoundCone' USE='_7' containerField='geometry'/>
                   </Shape>
@@ -226,10 +221,9 @@ function eventsProcessed ()
                       castShadow='false'>
                     <Appearance>
                       <LineProperties USE='_5'/>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 0 0'
                           emissiveColor='0.184314 0.619608 0.258824'/>
-                      <ProtoInstance name='ToolShader' USE='_13' containerField='shaders'/>
                     </Appearance>
                     <ProtoInstance name='SoundCone' DEF='_15' containerField='geometry'>
                       <fieldValue name='dimension' value='40'/>
@@ -243,10 +237,9 @@ function eventsProcessed ()
                       castShadow='false'>
                     <Appearance>
                       <LineProperties USE='_5'/>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 0 0'
                           emissiveColor='0.301961 1 0.415686'/>
-                      <ProtoInstance name='ToolShader' USE='_13' containerField='shaders'/>
                     </Appearance>
                     <ProtoInstance name='SoundCone' USE='_15' containerField='geometry'/>
                   </Shape>

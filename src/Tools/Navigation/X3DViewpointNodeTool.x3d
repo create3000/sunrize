@@ -5,6 +5,7 @@
     <component name='Geometry2D' level='2'/>
     <component name='Layout' level='2'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Sun, 03 Aug 2014 03:06:41 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
@@ -13,9 +14,6 @@
     <meta name='modified' content='Sat, 30 Aug 2025 10:36:12 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-      <field accessType='inputOutput' type='SFBool' name='instanced'/>
-    </ExternProtoDeclare>
     <ProtoDeclare name='X3DViewpointNodeTool'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFBool' name='selected'/>
@@ -45,10 +43,9 @@
                   <Shape DEF='_2'
                       castShadow='false'>
                     <Appearance DEF='_3'>
-                      <Material DEF='_4'
+                      <ToolMaterial DEF='_4'
                           diffuseColor='0.2705882 0.2705882 0.2705882'
                           specularColor='0.8627451 0.8588235 0.8588235'/>
-                      <ProtoInstance name='ToolShader' DEF='_5' containerField='shaders'/>
                     </Appearance>
                     <Cylinder/>
                   </Shape>
@@ -132,12 +129,11 @@
                   <Shape
                       castShadow='false'>
                     <Appearance>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 0 0'
                           specularColor='1 1 1'
                           emissiveColor='1 0 0'
                           shininess='0.15'/>
-                      <ProtoInstance name='ToolShader' USE='_5' containerField='shaders'/>
                     </Appearance>
                     <Cylinder/>
                   </Shape>
@@ -170,7 +166,7 @@
           <field accessType='inputOutput' type='SFString' name='activeTool'/>
           <field accessType='inputOutput' type='SFBool' name='active'/>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <Material USE='_4'/>
+            <ToolMaterial USE='_4'/>
           </field>
           <field accessType='inputOutput' type='SFNode' name='transform'>
             <Transform USE='TransformTool'/>

@@ -8,6 +8,7 @@
     <component name='Navigation' level='2'/>
     <component name='PointingDeviceSensor' level='1'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <component name='X_ITE' level='1'/>
     <unit category='angle' name='degree' conversionFactor='0.017453292519943295'/>
     <meta name='created' content='Fri, 29 Aug 2014 13:13:27 GMT'/>
@@ -16,9 +17,6 @@
     <meta name='modified' content='Fri, 27 Nov 2026 22:51:55 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-      <field accessType='inputOutput' type='SFBool' name='instanced'/>
-    </ExternProtoDeclare>
     <ExternProtoDeclare name='BooleanSwitch' url='"BooleanSwitch.x3d#BooleanSwitch"'>
       <field accessType='inputOutput' type='SFBool' name='whichChoice'/>
       <field accessType='inputOutput' type='SFBool' name='visible'/>
@@ -155,9 +153,8 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Red_1'>
-                              <Material
+                              <ToolMaterial
                                   diffuseColor='1 0 0'/>
-                              <ProtoInstance name='ToolShader' DEF='_3' containerField='shaders'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
                             <Cone DEF='Arrow_1'
@@ -241,9 +238,8 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Red_2'>
-                              <Material
+                              <ToolMaterial
                                   diffuseColor='1 0 0'/>
-                              <ProtoInstance name='ToolShader' containerField='shaders'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
                             <Box DEF='_21'
@@ -292,9 +288,8 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Green_1'>
-                              <Material
+                              <ToolMaterial
                                   diffuseColor='0 1 0'/>
-                              <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
                             <Cone USE='Arrow_1'/>
@@ -418,9 +413,8 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Blue'>
-                              <Material
+                              <ToolMaterial
                                   diffuseColor='0 0 1'/>
-                              <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
                             <Cone USE='Arrow_1'/>
@@ -540,9 +534,8 @@
                       <Shape
                           castShadow='false'>
                         <Appearance>
-                          <Material DEF='White'
+                          <ToolMaterial DEF='White'
                               diffuseColor='1 1 1'/>
-                          <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
                         <Box USE='Box_2'/>
@@ -641,9 +634,8 @@
                       <Shape DEF='YellowPoint'
                           castShadow='false'>
                         <Appearance DEF='Yellow'>
-                          <Material
+                          <ToolMaterial
                               diffuseColor='1 1 0'/>
-                          <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
                         <Sphere USE='Sphere'/>
@@ -651,9 +643,8 @@
                       <Shape DEF='BluePoint'
                           castShadow='false'>
                         <Appearance DEF='SkyBlue_2'>
-                          <Material
+                          <ToolMaterial
                               diffuseColor='0 0.5 1'/>
-                          <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
                         <Sphere USE='Sphere'/>
@@ -761,10 +752,9 @@
                         <Appearance>
                           <LineProperties DEF='_29'
                               linewidthScaleFactor='3'/>
-                          <Material
+                          <ToolMaterial
                               diffuseColor='0 0 0'
                               emissiveColor='1 0 0'/>
-                          <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
                         <Circle2D/>
@@ -788,10 +778,9 @@
                           castShadow='false'>
                         <Appearance>
                           <LineProperties USE='_29'/>
-                          <Material
+                          <ToolMaterial
                               diffuseColor='0 0 0'
                               emissiveColor='0 1 0'/>
-                          <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
                         <Circle2D/>
@@ -815,10 +804,9 @@
                           castShadow='false'>
                         <Appearance>
                           <LineProperties USE='_29'/>
-                          <Material
+                          <ToolMaterial
                               diffuseColor='0 0 0'
                               emissiveColor='0 0 1'/>
-                          <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
                         <Circle2D/>

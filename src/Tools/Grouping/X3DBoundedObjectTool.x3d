@@ -7,6 +7,7 @@
     <component name='Navigation' level='2'/>
     <component name='Networking' level='2'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <component name='X_ITE' level='1'/>
     <unit category='angle' name='degree' conversionFactor='0.017453292519943295'/>
     <meta name='comment' content='Rise and Shine'/>
@@ -16,9 +17,6 @@
     <meta name='modified' content='Thu, 11 Jun 2026 20:46:09 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-      <field accessType='inputOutput' type='SFBool' name='instanced'/>
-    </ExternProtoDeclare>
     <ProtoDeclare name='X3DBoundedObjectTool'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFBool' name='selected'/>
@@ -112,9 +110,8 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Red_1'>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='1 0 0'/>
-                      <ProtoInstance name='ToolShader' DEF='_11' containerField='shaders'/>
                       <DepthMode USE='_12'/>
                     </Appearance>
                     <Cone DEF='Arrow_1'
@@ -148,9 +145,8 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Green_1'>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 1 0'/>
-                      <ProtoInstance name='ToolShader' USE='_11' containerField='shaders'/>
                       <DepthMode USE='_12'/>
                     </Appearance>
                     <Cone USE='Arrow_1'/>
@@ -180,9 +176,8 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Blue_1'>
-                      <Material
+                      <ToolMaterial
                           diffuseColor='0 0 1'/>
-                      <ProtoInstance name='ToolShader' USE='_11' containerField='shaders'/>
                       <DepthMode USE='_12'/>
                     </Appearance>
                     <Cone USE='Arrow_1'/>
@@ -233,9 +228,8 @@
                 <Shape
                     castShadow='false'>
                   <Appearance>
-                    <Material
+                    <ToolMaterial
                         diffuseColor='1 1 0'/>
-                    <ProtoInstance name='ToolShader' USE='_11' containerField='shaders'/>
                     <DepthMode USE='_12'/>
                   </Appearance>
                   <Sphere

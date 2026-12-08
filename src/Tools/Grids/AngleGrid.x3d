@@ -4,6 +4,7 @@
   <head>
     <component name='Geometry2D' level='2'/>
     <component name='Scripting' level='1'/>
+    <component name='Sunrize' level='1'/>
     <component name='X_ITE' level='1'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='created' content='Thu, 15 Jun 2017 07:19:14 GMT'/>
@@ -14,9 +15,6 @@
     <meta name='titania-add-world-info' content='true'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d"'>
-      <field accessType='inputOutput' type='SFBool' name='instanced'/>
-    </ExternProtoDeclare>
     <ProtoDeclare name='AngleGrid'>
       <ProtoInterface>
         <field accessType='inputOutput' type='SFVec3f' name='translation'/>
@@ -49,14 +47,13 @@
               <Shape
                   castShadow='false'>
                 <Appearance>
-                  <Material DEF='Material2'
+                  <ToolMaterial DEF='Material2'
                       diffuseColor='0 0 0'>
                     <IS>
                       <connect nodeField='emissiveColor' protoField='color'/>
                       <connect nodeField='transparency' protoField='transparency'/>
                     </IS>
-                  </Material>
-                  <ProtoInstance name='ToolShader' DEF='_999' containerField='shaders'/>
+                  </ToolMaterial>
                 </Appearance>
                 <Disk2D>
                   <IS>
@@ -70,16 +67,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MinorAppearance'>
-                <Material DEF='_2'
+                <ToolMaterial DEF='_2'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='lineColor'/>
                     <connect nodeField='transparency' protoField='lineTransparency'/>
                   </IS>
-                </Material>
-                <ProtoInstance name='ToolShader' DEF='_3' containerField='shaders'>
-                  <fieldValue name='instanced' value='true'/>
-                </ProtoInstance>
+                </ToolMaterial>
               </Appearance>
               <Circle2D DEF='_1'/>
             </InstancedShape>
@@ -88,14 +82,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MajorAppearance'>
-                <Material DEF='MajorMaterial'
+                <ToolMaterial DEF='MajorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='majorLineColor'/>
                     <connect nodeField='transparency' protoField='majorLineTransparency'/>
                   </IS>
-                </Material>
-                <ProtoInstance name='ToolShader' USE='_3' containerField='shaders'/>
+                </ToolMaterial>
               </Appearance>
               <Circle2D USE='_1'/>
             </InstancedShape>
@@ -103,8 +96,7 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MinorAppearance_1'>
-                <Material USE='_2'/>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                <ToolMaterial USE='_2'/>
               </Appearance>
               <IndexedLineSet DEF='MinorLines_3'>
                 <Coordinate/>
@@ -114,8 +106,7 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MajorAppearance_1'>
-                <Material USE='MajorMaterial'/>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                <ToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <IndexedLineSet DEF='MajorLines_4'>
                 <Coordinate/>
@@ -129,8 +120,7 @@
                     pointSizeScaleFactor='4'
                     pointSizeMinValue='4'
                     pointSizeMaxValue='4'/>
-                <Material USE='_2'/>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                <ToolMaterial USE='_2'/>
               </Appearance>
               <PointSet DEF='MinorPoints_5'>
                 <Coordinate/>
@@ -144,8 +134,7 @@
                     pointSizeScaleFactor='6'
                     pointSizeMinValue='6'
                     pointSizeMaxValue='6'/>
-                <Material USE='MajorMaterial'/>
-                <ProtoInstance name='ToolShader' USE='_999' containerField='shaders'/>
+                <ToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <PointSet DEF='MajorPoints_6'>
                 <Coordinate/>

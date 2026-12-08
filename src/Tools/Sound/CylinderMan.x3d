@@ -2,6 +2,7 @@
 <!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 4.0//EN" "http://www.web3d.org/specifications/x3d-4.0.dtd">
 <X3D profile='Interchange' version='4.0' xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance' xsd:noNamespaceSchemaLocation='http://www.web3d.org/specifications/x3d-4.0.xsd'>
   <head>
+    <component name='Sunrize' level='1'/>
     <unit category='angle' name='degree' conversionFactor='0.017453292519943295'/>
     <meta name='comment' content='World of Titania'/>
     <meta name='created' content='Sat, 18 Oct 2014 05:56:33 GMT'/>
@@ -12,8 +13,6 @@
     <meta name='modified' content='Mon, 25 Mar 2024 10:22:13 GMT'/>
   </head>
   <Scene>
-    <ExternProtoDeclare name='ToolShader' url='"../Shaders/ToolShader.x3d#ToolShader"'>
-    </ExternProtoDeclare>
     <WorldInfo
         title='CylinderMan'>
       <MetadataSet containerField='metadata'
@@ -43,11 +42,10 @@
         <Shape DEF='_1'
             castShadow='false'>
           <Appearance>
-            <Material
+            <ToolMaterial
                 diffuseColor='0.2666667 0.2666667 0.2666667'
                 specularColor='1 1 1'
                 shininess='0.3'/>
-            <ProtoInstance name='ToolShader' containerField='shaders'/>
           </Appearance>
           <Cylinder/>
         </Shape>
