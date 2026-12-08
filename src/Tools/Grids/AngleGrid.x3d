@@ -47,13 +47,13 @@
               <Shape
                   castShadow='false'>
                 <Appearance>
-                  <suToolMaterial DEF='Material2'
+                  <SunrizeToolMaterial DEF='Material2'
                       diffuseColor='0 0 0'>
                     <IS>
                       <connect nodeField='emissiveColor' protoField='color'/>
                       <connect nodeField='transparency' protoField='transparency'/>
                     </IS>
-                  </suToolMaterial>
+                  </SunrizeToolMaterial>
                 </Appearance>
                 <Disk2D>
                   <IS>
@@ -67,13 +67,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MinorAppearance'>
-                <suToolMaterial DEF='_2'
+                <SunrizeToolMaterial DEF='_2'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='lineColor'/>
                     <connect nodeField='transparency' protoField='lineTransparency'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
               </Appearance>
               <Circle2D DEF='_1'/>
             </InstancedShape>
@@ -82,13 +82,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MajorAppearance'>
-                <suToolMaterial DEF='MajorMaterial'
+                <SunrizeToolMaterial DEF='MajorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='majorLineColor'/>
                     <connect nodeField='transparency' protoField='majorLineTransparency'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
               </Appearance>
               <Circle2D USE='_1'/>
             </InstancedShape>
@@ -96,7 +96,7 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MinorAppearance_1'>
-                <suToolMaterial USE='_2'/>
+                <SunrizeToolMaterial USE='_2'/>
               </Appearance>
               <IndexedLineSet DEF='MinorLines_3'>
                 <Coordinate/>
@@ -106,7 +106,7 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MajorAppearance_1'>
-                <suToolMaterial USE='MajorMaterial'/>
+                <SunrizeToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <IndexedLineSet DEF='MajorLines_4'>
                 <Coordinate/>
@@ -120,7 +120,7 @@
                     pointSizeScaleFactor='4'
                     pointSizeMinValue='4'
                     pointSizeMaxValue='4'/>
-                <suToolMaterial USE='_2'/>
+                <SunrizeToolMaterial USE='_2'/>
               </Appearance>
               <PointSet DEF='MinorPoints_5'>
                 <Coordinate/>
@@ -134,7 +134,7 @@
                     pointSizeScaleFactor='6'
                     pointSizeMinValue='6'
                     pointSizeMaxValue='6'/>
-                <suToolMaterial USE='MajorMaterial'/>
+                <SunrizeToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <PointSet DEF='MajorPoints_6'>
                 <Coordinate/>

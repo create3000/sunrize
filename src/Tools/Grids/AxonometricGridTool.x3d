@@ -107,7 +107,7 @@
                     <Shape
                         castShadow='false'>
                       <Appearance DEF='_12'>
-                        <suToolMaterial
+                        <SunrizeToolMaterial
                             diffuseColor='1 0.7 0'/>
                       </Appearance>
                       <Sphere/>

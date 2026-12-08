@@ -43,13 +43,13 @@
             <Shape DEF='HexagonPlane'
                 castShadow='false'>
               <Appearance>
-                <suToolMaterial DEF='Material2'
+                <SunrizeToolMaterial DEF='Material2'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='color'/>
                     <connect nodeField='transparency' protoField='transparency'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
               </Appearance>
               <IndexedFaceSet
                   coordIndex='0, 1, 2, 3, 4, 5, -1'>
@@ -63,13 +63,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance>
-                <suToolMaterial DEF='MajorMaterial'
+                <SunrizeToolMaterial DEF='MajorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='majorLineColor'/>
                     <connect nodeField='transparency' protoField='majorLineTransparency'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
               </Appearance>
               <IndexedLineSet DEF='MajorGrid_2'>
                 <Coordinate/>
@@ -79,13 +79,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance>
-                <suToolMaterial DEF='MinorMaterial'
+                <SunrizeToolMaterial DEF='MinorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='lineColor'/>
                     <connect nodeField='transparency' protoField='lineTransparency'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
               </Appearance>
               <IndexedLineSet DEF='MinorGrid_3'>
                 <Coordinate/>
@@ -99,7 +99,7 @@
                     pointSizeScaleFactor='6'
                     pointSizeMinValue='6'
                     pointSizeMaxValue='6'/>
-                <suToolMaterial USE='MajorMaterial'/>
+                <SunrizeToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <PointSet DEF='MajorPoints_4'>
                 <Coordinate/>
@@ -113,7 +113,7 @@
                     pointSizeScaleFactor='4'
                     pointSizeMinValue='4'
                     pointSizeMaxValue='4'/>
-                <suToolMaterial USE='MinorMaterial'/>
+                <SunrizeToolMaterial USE='MinorMaterial'/>
               </Appearance>
               <PointSet DEF='MinorPoints_5'>
                 <Coordinate/>

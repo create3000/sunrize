@@ -43,7 +43,7 @@
                   <Shape DEF='_2'
                       castShadow='false'>
                     <Appearance DEF='_3'>
-                      <suToolMaterial DEF='_4'
+                      <SunrizeToolMaterial DEF='_4'
                           diffuseColor='0.2705882 0.2705882 0.2705882'
                           specularColor='0.8627451 0.8588235 0.8588235'/>
                     </Appearance>
@@ -129,7 +129,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance>
-                      <suToolMaterial
+                      <SunrizeToolMaterial
                           diffuseColor='0 0 0'
                           specularColor='1 1 1'
                           emissiveColor='1 0 0'
@@ -166,7 +166,7 @@
           <field accessType='inputOutput' type='SFString' name='activeTool'/>
           <field accessType='inputOutput' type='SFBool' name='active'/>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <suToolMaterial USE='_4'/>
+            <SunrizeToolMaterial USE='_4'/>
           </field>
           <field accessType='inputOutput' type='SFNode' name='transform'>
             <Transform USE='TransformTool'/>

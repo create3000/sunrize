@@ -35,7 +35,7 @@
                 <Shape
                     castShadow='false'>
                   <Appearance DEF='_3'>
-                    <suToolMaterial DEF='TargetMaterial'
+                    <SunrizeToolMaterial DEF='TargetMaterial'
                         diffuseColor='0.8 0.8 0.16'/>
                   </Appearance>
                   <Cone/>
@@ -89,14 +89,14 @@
             <Appearance USE='_3'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='sourceMaterial'>
-            <suToolMaterial DEF='SourceMaterial'
+            <SunrizeToolMaterial DEF='SourceMaterial'
                 diffuseColor='0.16 0.8 0.377278'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='targetMaterial'>
-            <suToolMaterial USE='TargetMaterial'/>
+            <SunrizeToolMaterial USE='TargetMaterial'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='snapMaterial'>
-            <suToolMaterial DEF='SnapMaterial'
+            <SunrizeToolMaterial DEF='SnapMaterial'
                 diffuseColor='0.8 0.16 0.795555'/>
           </field>
           <IS>

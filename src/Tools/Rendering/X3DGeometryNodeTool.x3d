@@ -51,12 +51,12 @@
                     <connect nodeField='linewidthScaleFactor' protoField='linewidthScaleFactor'/>
                   </IS>
                 </LineProperties>
-                <suToolMaterial
+                <SunrizeToolMaterial
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='linesColor'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
                 <DepthMode DEF='_2'
                     polygonOffset='-1 -1'
                     depthRange='0 0.9999'/>
@@ -81,12 +81,12 @@
                     <connect nodeField='pointSizeMaxValue' protoField='pointSize'/>
                   </IS>
                 </PointProperties>
-                <suToolMaterial
+                <SunrizeToolMaterial
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='pointsColor'/>
                   </IS>
-                </suToolMaterial>
+                </SunrizeToolMaterial>
                 <DepthMode USE='_2'/>
               </Appearance>
               <PointSet>
