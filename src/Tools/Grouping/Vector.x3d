@@ -23,7 +23,7 @@
           <Shape
               castShadow='false'>
             <Appearance DEF='_1'>
-              <ToolMaterial
+              <suToolMaterial
                   diffuseColor='0.8 0.8 0.16'/>
               <DepthMode DEF='_4'
                   depthRange='0 0.01'/>
@@ -73,7 +73,7 @@
             <Shape
                 castShadow='false'>
               <Appearance DEF='_3'>
-                <ToolMaterial
+                <suToolMaterial
                     emissiveColor='1 0.2 0.2'/>
                 <DepthMode USE='_4'/>
               </Appearance>

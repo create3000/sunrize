@@ -59,7 +59,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='_9'>
-                      <ToolMaterial DEF='_2'
+                      <suToolMaterial DEF='_2'
                           diffuseColor='0.2705882 0.2705882 0.2705882'
                           specularColor='0.8627451 0.8588235 0.8588235'/>
                     </Appearance>
@@ -87,7 +87,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance>
-                      <ToolMaterial
+                      <suToolMaterial
                           diffuseColor='0 0 0'
                           specularColor='1 1 1'
                           emissiveColor='1 0 0'/>
@@ -103,7 +103,7 @@
                   <Shape DEF='_4'
                       castShadow='false'>
                     <Appearance>
-                      <ToolMaterial
+                      <suToolMaterial
                           emissiveColor='0.5686275 0.5568627 0.4392157'/>
                     </Appearance>
                     <IndexedLineSet DEF='_5'
@@ -115,7 +115,7 @@
                   <Shape DEF='_7'
                       castShadow='false'>
                     <Appearance>
-                      <ToolMaterial
+                      <suToolMaterial
                           emissiveColor='1 0.985342 0.807597'/>
                     </Appearance>
                     <IndexedLineSet USE='_5'/>
@@ -186,7 +186,7 @@
             <Coordinate USE='_6'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='frustumMaterial'>
-            <ToolMaterial USE='_2'/>
+            <suToolMaterial USE='_2'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='textureAppearance'>
             <Appearance USE='_10'/>

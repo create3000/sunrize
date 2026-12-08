@@ -55,7 +55,7 @@
                         <Appearance DEF='_7'>
                           <LineProperties
                               linewidthScaleFactor='2'/>
-                          <ToolMaterial DEF='_8'
+                          <suToolMaterial DEF='_8'
                               ambientIntensity='0.1'
                               diffuseColor='1 1 1'
                               specularColor='0.8 0.8 0.8'
@@ -74,7 +74,7 @@
                       <Shape
                           castShadow='false'>
                         <Appearance DEF='_10'>
-                          <ToolMaterial USE='_8'/>
+                          <suToolMaterial USE='_8'/>
                         </Appearance>
                         <Box/>
                       </Shape>
@@ -217,7 +217,7 @@
                         <Appearance>
                           <LineProperties
                               linewidthScaleFactor='2'/>
-                          <ToolMaterial
+                          <suToolMaterial
                               ambientIntensity='0.1'
                               diffuseColor='1 1 1'
                               specularColor='0.8 0.8 0.8'
@@ -284,7 +284,7 @@
             <Transform USE='TransformTool'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <ToolMaterial USE='_8'/>
+            <suToolMaterial USE='_8'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='cone'>
             <Transform USE='Cone'/>

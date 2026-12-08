@@ -36,7 +36,7 @@
             <Shape
                 castShadow='false'>
               <Appearance>
-                <ToolMaterial DEF='BoxMaterial'
+                <suToolMaterial DEF='BoxMaterial'
                     ambientIntensity='0'
                     diffuseColor='0.2 0.2 0.2'
                     emissiveColor='0.0875 0.25 0.175'
@@ -72,7 +72,7 @@
           <field accessType='inputOutput' type='SFString' name='activeTool'/>
           <field accessType='inputOutput' type='SFBool' name='active'/>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <ToolMaterial USE='BoxMaterial'/>
+            <suToolMaterial USE='BoxMaterial'/>
           </field>
           <field accessType='inputOutput' type='SFNode' name='transform'>
             <Transform USE='TransformTool'/>

@@ -47,13 +47,13 @@
               <Shape
                   castShadow='false'>
                 <Appearance>
-                  <ToolMaterial DEF='Material2'
+                  <suToolMaterial DEF='Material2'
                       diffuseColor='0 0 0'>
                     <IS>
                       <connect nodeField='emissiveColor' protoField='color'/>
                       <connect nodeField='transparency' protoField='transparency'/>
                     </IS>
-                  </ToolMaterial>
+                  </suToolMaterial>
                 </Appearance>
                 <Disk2D>
                   <IS>
@@ -67,13 +67,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MinorAppearance'>
-                <ToolMaterial DEF='_2'
+                <suToolMaterial DEF='_2'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='lineColor'/>
                     <connect nodeField='transparency' protoField='lineTransparency'/>
                   </IS>
-                </ToolMaterial>
+                </suToolMaterial>
               </Appearance>
               <Circle2D DEF='_1'/>
             </InstancedShape>
@@ -82,13 +82,13 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MajorAppearance'>
-                <ToolMaterial DEF='MajorMaterial'
+                <suToolMaterial DEF='MajorMaterial'
                     diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='majorLineColor'/>
                     <connect nodeField='transparency' protoField='majorLineTransparency'/>
                   </IS>
-                </ToolMaterial>
+                </suToolMaterial>
               </Appearance>
               <Circle2D USE='_1'/>
             </InstancedShape>
@@ -96,7 +96,7 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MinorAppearance_1'>
-                <ToolMaterial USE='_2'/>
+                <suToolMaterial USE='_2'/>
               </Appearance>
               <IndexedLineSet DEF='MinorLines_3'>
                 <Coordinate/>
@@ -106,7 +106,7 @@
                 pointerEvents='false'
                 castShadow='false'>
               <Appearance DEF='MajorAppearance_1'>
-                <ToolMaterial USE='MajorMaterial'/>
+                <suToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <IndexedLineSet DEF='MajorLines_4'>
                 <Coordinate/>
@@ -120,7 +120,7 @@
                     pointSizeScaleFactor='4'
                     pointSizeMinValue='4'
                     pointSizeMaxValue='4'/>
-                <ToolMaterial USE='_2'/>
+                <suToolMaterial USE='_2'/>
               </Appearance>
               <PointSet DEF='MinorPoints_5'>
                 <Coordinate/>
@@ -134,7 +134,7 @@
                     pointSizeScaleFactor='6'
                     pointSizeMinValue='6'
                     pointSizeMaxValue='6'/>
-                <ToolMaterial USE='MajorMaterial'/>
+                <suToolMaterial USE='MajorMaterial'/>
               </Appearance>
               <PointSet DEF='MajorPoints_6'>
                 <Coordinate/>

@@ -213,7 +213,7 @@ module .exports = class Document extends Interface
       const Sunrize = new X3D .ComponentInfo ("Sunrize", 1, "Sunrize Component", Package .homepage);
 
       this .browser .addSupportedComponent (Sunrize);
-      this .browser .addConcreteNode (require ("../Components/Sunrize/ToolMaterial"));
+      this .browser .addConcreteNode (require ("../Components/Sunrize/suToolMaterial"));
 
       // Modify nodes.
 

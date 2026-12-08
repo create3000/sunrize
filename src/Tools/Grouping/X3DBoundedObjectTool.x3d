@@ -110,7 +110,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Red_1'>
-                      <ToolMaterial
+                      <suToolMaterial
                           diffuseColor='1 0 0'/>
                       <DepthMode USE='_12'/>
                     </Appearance>
@@ -145,7 +145,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Green_1'>
-                      <ToolMaterial
+                      <suToolMaterial
                           diffuseColor='0 1 0'/>
                       <DepthMode USE='_12'/>
                     </Appearance>
@@ -176,7 +176,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Blue_1'>
-                      <ToolMaterial
+                      <suToolMaterial
                           diffuseColor='0 0 1'/>
                       <DepthMode USE='_12'/>
                     </Appearance>
@@ -228,7 +228,7 @@
                 <Shape
                     castShadow='false'>
                   <Appearance>
-                    <ToolMaterial
+                    <suToolMaterial
                         diffuseColor='1 1 0'/>
                     <DepthMode USE='_12'/>
                   </Appearance>

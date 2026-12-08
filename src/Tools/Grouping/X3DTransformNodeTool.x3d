@@ -153,7 +153,7 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Red_1'>
-                              <ToolMaterial
+                              <suToolMaterial
                                   diffuseColor='1 0 0'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
@@ -238,7 +238,7 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Red_2'>
-                              <ToolMaterial
+                              <suToolMaterial
                                   diffuseColor='1 0 0'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
@@ -288,7 +288,7 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Green_1'>
-                              <ToolMaterial
+                              <suToolMaterial
                                   diffuseColor='0 1 0'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
@@ -413,7 +413,7 @@
                           <Shape
                               castShadow='false'>
                             <Appearance DEF='Blue'>
-                              <ToolMaterial
+                              <suToolMaterial
                                   diffuseColor='0 0 1'/>
                               <DepthMode USE='_4'/>
                             </Appearance>
@@ -534,7 +534,7 @@
                       <Shape
                           castShadow='false'>
                         <Appearance>
-                          <ToolMaterial DEF='White'
+                          <suToolMaterial DEF='White'
                               diffuseColor='1 1 1'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
@@ -634,7 +634,7 @@
                       <Shape DEF='YellowPoint'
                           castShadow='false'>
                         <Appearance DEF='Yellow'>
-                          <ToolMaterial
+                          <suToolMaterial
                               diffuseColor='1 1 0'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
@@ -643,7 +643,7 @@
                       <Shape DEF='BluePoint'
                           castShadow='false'>
                         <Appearance DEF='SkyBlue_2'>
-                          <ToolMaterial
+                          <suToolMaterial
                               diffuseColor='0 0.5 1'/>
                           <DepthMode USE='_4'/>
                         </Appearance>
@@ -752,7 +752,7 @@
                         <Appearance>
                           <LineProperties DEF='_29'
                               linewidthScaleFactor='3'/>
-                          <ToolMaterial
+                          <suToolMaterial
                               diffuseColor='0 0 0'
                               emissiveColor='1 0 0'/>
                           <DepthMode USE='_4'/>
@@ -778,7 +778,7 @@
                           castShadow='false'>
                         <Appearance>
                           <LineProperties USE='_29'/>
-                          <ToolMaterial
+                          <suToolMaterial
                               diffuseColor='0 0 0'
                               emissiveColor='0 1 0'/>
                           <DepthMode USE='_4'/>
@@ -804,7 +804,7 @@
                           castShadow='false'>
                         <Appearance>
                           <LineProperties USE='_29'/>
-                          <ToolMaterial
+                          <suToolMaterial
                               diffuseColor='0 0 0'
                               emissiveColor='0 0 1'/>
                           <DepthMode USE='_4'/>

@@ -42,7 +42,7 @@
         <Shape DEF='_1'
             castShadow='false'>
           <Appearance>
-            <ToolMaterial
+            <suToolMaterial
                 diffuseColor='0.2666667 0.2666667 0.2666667'
                 specularColor='1 1 1'
                 shininess='0.3'/>

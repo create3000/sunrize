@@ -56,7 +56,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='_1'>
-                      <ToolMaterial DEF='_2'
+                      <suToolMaterial DEF='_2'
                           diffuseColor='0.2705882 0.2705882 0.2705882'
                           specularColor='0.8627451 0.8588235 0.8588235'/>
                     </Appearance>
@@ -89,7 +89,7 @@
                       <Appearance>
                         <LineProperties DEF='_5'
                             linewidthScaleFactor='1'/>
-                        <ToolMaterial
+                        <suToolMaterial
                             diffuseColor='0 0 0'
                             emissiveColor='0.619608 0.184314 0.184314'/>
                       </Appearance>
@@ -103,7 +103,7 @@
                         castShadow='false'>
                       <Appearance>
                         <LineProperties USE='_5'/>
-                        <ToolMaterial
+                        <suToolMaterial
                             diffuseColor='0 0 0'
                             emissiveColor='1 0.301961 0.301961'/>
                       </Appearance>
@@ -126,7 +126,7 @@
                         castShadow='false'>
                       <Appearance>
                         <LineProperties USE='_5'/>
-                        <ToolMaterial
+                        <suToolMaterial
                             diffuseColor='0 0 0'
                             emissiveColor='0.184314 0.619608 0.258824'/>
                       </Appearance>
@@ -140,7 +140,7 @@
                         castShadow='false'>
                       <Appearance>
                         <LineProperties USE='_5'/>
-                        <ToolMaterial
+                        <suToolMaterial
                             diffuseColor='0 0 0'
                             emissiveColor='0.301961 1 0.415686'/>
                       </Appearance>
@@ -163,7 +163,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Red'>
-                      <ToolMaterial
+                      <suToolMaterial
                           diffuseColor='1 0 0'/>
                       <DepthMode DEF='_22'
                           depthRange='0 0.01'/>
@@ -221,7 +221,7 @@
                   <Shape
                       castShadow='false'>
                     <Appearance DEF='Green'>
-                      <ToolMaterial
+                      <suToolMaterial
                           diffuseColor='0 1 0'/>
                       <DepthMode USE='_22'/>
                     </Appearance>
@@ -325,7 +325,7 @@
             <Transform USE='MaxFrontTool'/>
           </field>
           <field accessType='initializeOnly' type='SFNode' name='material'>
-            <ToolMaterial USE='_2'/>
+            <suToolMaterial USE='_2'/>
           </field>
           <IS>
             <connect nodeField='selected' protoField='selected'/>

@@ -54,12 +54,12 @@
                   pointSizeScaleFactor='5'
                   pointSizeMinValue='5'
                   pointSizeMaxValue='5'/>
-              <ToolMaterial
+              <suToolMaterial
                   diffuseColor='0 0 0'>
                 <IS>
                   <connect nodeField='emissiveColor' protoField='controlPointColor'/>
                 </IS>
-              </ToolMaterial>
+              </suToolMaterial>
               <DepthMode USE='_4'/>
             </Appearance>
             <PointSet DEF='_2'>
