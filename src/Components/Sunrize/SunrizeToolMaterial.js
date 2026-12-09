@@ -9,20 +9,20 @@ class SunrizeToolMaterial extends X3D .Material
       return "[SunrizeToolMaterial]";
    }
 
-   #undef = new Set ([
+   #undef = [
       "X3D_CLIP_PLANES",
       "X3D_FOG",
       "X3D_LIGHTING",
+      "X3D_NUM_LIGHTS",
       "X3D_SHADOWS",
       "X3D_TEXTURE_PROJECTION",
       "X3D_USE_IBL",
-   ]);
+   ];
 
    getShaderOptions (geometryContext, renderContext)
    {
       const options = super .getShaderOptions (geometryContext, renderContext)
-         .filter (option => !this .#undef .has (option))
-         .filter (option => !option .startsWith ("X3D_NUM_LIGHTS"));
+         .filter (option => !this .#undef .some (define => option .startsWith (define)));
 
       options .push ("X3D_LIGHTING");
       options .push ("X3D_NUM_LIGHTS 1");
