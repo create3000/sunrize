@@ -639,6 +639,8 @@ module .exports = class Document extends Interface
             ? await this .browser .createX3DFromURL (new X3D .MFString (fileURL))
             : null;
 
+         scene ?.setLive (false);
+
          await this .#replaceWorld .call (this .browser, scene);
 
          this .browser .currentScene .setSpecificationVersion (X3D .LATEST_VERSION);
