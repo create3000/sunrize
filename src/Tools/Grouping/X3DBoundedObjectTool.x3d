@@ -70,11 +70,12 @@
                     <connect nodeField='linetype' protoField='bboxStyle'/>
                   </IS>
                 </LineProperties>
-                <UnlitMaterial>
+                <SunrizeToolMaterial
+                    diffuseColor='0 0 0'>
                   <IS>
                     <connect nodeField='emissiveColor' protoField='bboxColor'/>
                   </IS>
-                </UnlitMaterial>
+                </SunrizeToolMaterial>
                 <DepthMode
                     polygonOffset='-1 -1'
                     depthRange='0 0.9999'/>

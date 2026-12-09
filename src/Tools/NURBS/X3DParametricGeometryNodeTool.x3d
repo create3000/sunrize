@@ -32,11 +32,12 @@
               <LineProperties
                   linetype='3'
                   linewidthScaleFactor='2'/>
-              <UnlitMaterial>
+              <SunrizeToolMaterial
+                  diffuseColor='0 0 0'>
                 <IS>
                   <connect nodeField='emissiveColor' protoField='hullColor'/>
                 </IS>
-              </UnlitMaterial>
+              </SunrizeToolMaterial>
               <DepthMode DEF='_4'
                   depthRange='0 0'/>
             </Appearance>

@@ -104,6 +104,7 @@
                       castShadow='false'>
                     <Appearance>
                       <SunrizeToolMaterial
+                          diffuseColor='0 0 0'
                           emissiveColor='0.5686275 0.5568627 0.4392157'/>
                     </Appearance>
                     <IndexedLineSet DEF='_5'
@@ -116,6 +117,7 @@
                       castShadow='false'>
                     <Appearance>
                       <SunrizeToolMaterial
+                          diffuseColor='0 0 0'
                           emissiveColor='1 0.985342 0.807597'/>
                     </Appearance>
                     <IndexedLineSet USE='_5'/>

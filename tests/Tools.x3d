@@ -17,9 +17,9 @@
     <meta name='created' content='Fri, 11 Aug 2023 21:33:17 GMT'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='creator' content='Holger Seelig'/>
-    <meta name='generator' content='Sunrize X3D Editor V2.1.11, https://create3000.github.io/sunrize/'/>
+    <meta name='generator' content='Sunrize X3D Editor V2.8.1, https://create3000.github.io/sunrize/'/>
     <meta name='identifier' content='file:///Users/holger/Desktop/X_ITE/sunrize/tests/Tools.x3d'/>
-    <meta name='modified' content='Tue, 07 Jul 2026 15:08:34 GMT'/>
+    <meta name='modified' content='Wed, 09 Dec 2026 00:42:05 GMT'/>
   </head>
   <Scene>
     <ProtoDeclare name='Test'>
@@ -30,6 +30,8 @@
         </Transform>
       </ProtoBody>
     </ProtoDeclare>
+    <WorldInfo
+        title='Tools'/>
     <Viewpoint/>
     <CADAssembly
         bboxSize='1 1 1'/>
