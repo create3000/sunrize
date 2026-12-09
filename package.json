@@ -106,7 +106,7 @@
     "@vscode/codicons": "^0.0.45",
     "capitalize": "^2.0.4",
     "console": "^0.7.2",
-    "electron": "^45.6.1",
+    "electron": "^45.6.2",
     "electron-prompt": "^1.7.0",
     "electron-squirrel-startup": "^1.0.1",
     "electron-tabs": "^1.0.4",
@@ -129,7 +129,7 @@
     "x_ite-sog-parser": "^2.2.0",
     "x_ite-spz-parser": "^2.2.0",
     "x_ite-vrml1-parser": "^1.1.0",
-    "x3d-traverse": "^3.1.11"
+    "x3d-traverse": "^3.1.12"
   },
   "allowScripts": {
     "electron-winstaller@5.4.4": true,
