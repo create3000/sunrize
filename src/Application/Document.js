@@ -183,7 +183,9 @@ module .exports = class Document extends Interface
       for (const option of browserOptions)
          this .browser .getBrowserOptions () .getField (option) .addInterest (`set_${option}`, this);
 
+      this .browser .endUpdate (); // Must be done before AutoUpdate is set to true.
       this .browser .setBrowserOption ("AlwaysUpdateGeometries", true);
+      this .browser .setBrowserOption ("AutoUpdate",             true);
 
       // Connect browser events.
 
@@ -638,8 +640,6 @@ module .exports = class Document extends Interface
          const scene = fileURL
             ? await this .browser .createX3DFromURL (new X3D .MFString (fileURL))
             : null;
-
-         scene ?.setLive (false);
 
          await this .#replaceWorld .call (this .browser, scene);
 
