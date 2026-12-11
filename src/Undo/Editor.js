@@ -3702,7 +3702,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
    /**
     *
     * @param {X3DExecutionContext} executionContext
-    * @param {Array<X3DNode|SFNode>|MFNode} nodes
+    * @param {MFNode} nodes
     * @param {UndoManager} undoManager
     */
    static removeNodesFromExecutionContextIfNecessary (executionContext, nodes, undoManager = UndoManager .shared)
@@ -3710,10 +3710,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
       if (!nodes .length)
          return;
 
-      if (!this .#nodesToRemove .has (executionContext))
-         this .#nodesToRemove .set (executionContext, [ ]);
-
-      const nodesToRemove = this .#nodesToRemove .get (executionContext);
+      const nodesToRemove = this .#nodesToRemove .getOrInsert (executionContext, [ ]);
 
       for (const node of nodes .getValue () .filter (node => node))
          nodesToRemove .push (node);
