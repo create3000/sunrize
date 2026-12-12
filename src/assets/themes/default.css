@@ -60,6 +60,7 @@ body {
 
 /* Scrollbar Handle */
 :hover::-webkit-scrollbar-thumb {
+  cursor: default;
   background: var(--scrollbar-thumb-color);
   border-radius: var(--scrollbar-width);
 }
