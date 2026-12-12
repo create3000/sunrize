@@ -1438,7 +1438,7 @@ module .exports = class Document extends Interface
 
       // Scroll element into view.
 
-      elements [0] ?.scrollIntoView ({ block: "center", inline: "start", behavior: "smooth" });
+      elements [0] ?.scrollIntoView ({ block: "center", inline: "start", behavior: "smooth", container: "nearest" });
    }
 
    activateSnapTarget (visible)

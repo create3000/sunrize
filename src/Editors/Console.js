@@ -190,7 +190,7 @@ module .exports = class Console extends Interface
       "error",
    ];
 
-   #scrollOptions = { behavior: "instant", block: "end" };
+   #scrollOptions = { behavior: "instant", block: "end", container: "nearest" };
 
    addMessage (level, sourceId, line, message)
    {
@@ -530,7 +530,7 @@ module .exports = class Console extends Interface
          element .addClass ("selected");
 
          if (scroll)
-            element .get (0) .scrollIntoView ({ block: "center", inline: "start", behavior: "smooth" });
+            element .get (0) .scrollIntoView ({ block: "center", inline: "start", behavior: "smooth", container: "nearest" });
 
          this .searchStatus .text (util .format (_("%d of %d"), this .currentElement + 1, this .foundElements .length));
          this .searchPreviousButton .removeClass ("disabled");

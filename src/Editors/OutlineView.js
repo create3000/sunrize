@@ -3976,7 +3976,7 @@ module .exports = class OutlineView extends Interface
 
       // Scroll element into view.
 
-      elements [0] ?.scrollIntoView ({ block: "center", inline: "start", behavior: "smooth" });
+      elements [0] ?.scrollIntoView ({ block: "center", inline: "start", behavior: "smooth", container: "nearest" });
    }
 
    expandTo (object, { expandExternProtoDeclarations = false, expandInlineNodes = false, expandPrototypeInstances = false, expandObject = false} = { })
