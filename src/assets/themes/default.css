@@ -2307,6 +2307,7 @@ body.light .console-output .selected {
 
 .scene-graph :is(.field-value, .special-value) textarea {
   overflow: scroll;
+  overscroll-behavior: contain;
   margin-bottom: 8px;
   height: 140px;
   min-height: 140px;
