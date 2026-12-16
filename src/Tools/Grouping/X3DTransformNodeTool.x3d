@@ -14,7 +14,7 @@
     <meta name='created' content='Fri, 29 Aug 2014 13:13:27 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
     <meta name='generator' content='Sunrize X3D Editor V2.8.2, https://create3000.github.io/sunrize/'/>
-    <meta name='modified' content='Wed, 16 Dec 2026 22:36:57 GMT'/>
+    <meta name='modified' content='Wed, 16 Dec 2026 22:43:54 GMT'/>
   </head>
   <Scene>
     <ExternProtoDeclare name='BooleanSwitch' url='"BooleanSwitch.x3d#BooleanSwitch"'>
@@ -634,6 +634,9 @@
                     <fieldValue name='children'>
                       <Shape DEF='YellowPoint'
                           castShadow='false'>
+                        <IS>
+                          <connect nodeField='pointerEvents' protoField='centerTool'/>
+                        </IS>
                         <Appearance DEF='Yellow'>
                           <SunrizeToolMaterial
                               diffuseColor='1 1 0'/>
@@ -643,6 +646,9 @@
                       </Shape>
                       <Shape DEF='BluePoint'
                           castShadow='false'>
+                        <IS>
+                          <connect nodeField='pointerEvents' protoField='centerTool'/>
+                        </IS>
                         <Appearance DEF='SkyBlue_2'>
                           <SunrizeToolMaterial
                               diffuseColor='0 0.5 1'/>
