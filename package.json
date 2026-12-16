@@ -111,7 +111,7 @@
     "electron-squirrel-startup": "^1.0.1",
     "electron-tabs": "^1.0.4",
     "fullname": "^5.0.0",
-    "jquery": "^3.7.1",
+    "jquery": "^3.8.0",
     "jquery-ui-dist": "^1.13.3",
     "jstree": "^3.3.17",
     "material-symbols": "^0.51.0",
