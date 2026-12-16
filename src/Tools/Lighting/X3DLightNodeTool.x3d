@@ -312,12 +312,12 @@ async function initialize ()
    Browser .addRoute (tool, "activeTool", this, "activeTool");
    Browser .addRoute (tool, "isActive",   this, "active");
 
-   tool .selected      = selected;
-   tool .undo          = false;
-   tool .tools         = new MFString ("TRANSLATE");
-   tool .centerTool    = false;
-   tool .bboxEvents    = false;
-   tool .bboxDisplay   = false;
+   tool .selected    = selected;
+   tool .undo        = false;
+   tool .tools       = new MFString ("TRANSLATE");
+   tool .centerTool  = false;
+   tool .bboxEvents  = false;
+   tool .bboxDisplay = false;
 }
 
 function set_selected ()
