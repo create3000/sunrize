@@ -3159,7 +3159,7 @@ ${scene .toXMLString ({ html: true, indent: " " .repeat (6) }) .trimEnd () }
          auxiliary = field .create ();
 
       auxiliary .setUnit (field .getUnit ());
-      auxiliary .fromString (string, executionContext);
+      auxiliary .fromXMLString (string, executionContext);
 
       if (auxiliary .equals (field))
          return;

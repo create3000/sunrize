@@ -2756,7 +2756,7 @@ module .exports = class OutlineEditor extends OutlineRouteGraph
    {
       try
       {
-         Editor .setFieldFromString (node .getExecutionContext (), node, field, "[" + textarea .val () + "]");
+         Editor .setFieldFromString (node .getExecutionContext (), node, field, textarea .val ());
       }
       catch
       {

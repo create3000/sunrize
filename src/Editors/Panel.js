@@ -878,7 +878,7 @@ module .exports = new class Panel extends Interface
          {
             try
             {
-               Editor .setFieldFromString (executionContext, node, field, `[${value}]`);
+               Editor .setFieldFromString (executionContext, node, field, value);
             }
             catch
             {
