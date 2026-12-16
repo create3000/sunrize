@@ -14,7 +14,7 @@
     <meta name='created' content='Fri, 29 Aug 2014 13:13:27 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
     <meta name='generator' content='Sunrize X3D Editor V2.8.2, https://create3000.github.io/sunrize/'/>
-    <meta name='modified' content='Wed, 16 Dec 2026 22:24:15 GMT'/>
+    <meta name='modified' content='Wed, 16 Dec 2026 22:36:57 GMT'/>
   </head>
   <Scene>
     <ExternProtoDeclare name='BooleanSwitch' url='"BooleanSwitch.x3d#BooleanSwitch"'>
@@ -656,7 +656,7 @@
                 <TouchSensor DEF='_14'
                     description='BBox Center'>
                   <IS>
-                    <connect nodeField='enabled' protoField='centerDisplay'/>
+                    <connect nodeField='enabled' protoField='centerTool'/>
                   </IS>
                 </TouchSensor>
               </ScreenGroup>
