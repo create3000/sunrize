@@ -348,13 +348,12 @@ async function initialize ()
    Browser .addRoute (tool, "activeTool", this, "activeTool");
    Browser .addRoute (tool, "isActive",   this, "active");
 
-   tool .selected      = selected;
-   tool .undo          = false;
-   tool .tools         = new MFString ("TRANSLATE", "ROTATE");
-   tool .centerTool    = false;
-   tool .centerDisplay = false;
-   tool .bboxEvents    = false;
-   tool .bboxDisplay   = false;
+   tool .selected    = selected;
+   tool .undo        = false;
+   tool .tools       = new MFString ("TRANSLATE", "ROTATE");
+   tool .centerTool  = false;
+   tool .bboxEvents  = false;
+   tool .bboxDisplay = false;
 }
 
 function set_selected ()
@@ -417,16 +416,15 @@ async function set_minBackTime ()
    Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_minBackActive");
 
-   tool .selected      = selected;
-   tool .group         = "NONE";
-   tool .undo          = false;
-   tool .tools         = new MFString ("TRANSLATE");
-   tool .yAxisDisplay  = false;
-   tool .zAxisDisplay  = false;
-   tool .centerTool    = false;
-   tool .centerDisplay = false;
-   tool .bboxEvents    = false;
-   tool .bboxDisplay   = false;
+   tool .selected     = selected;
+   tool .group        = "NONE";
+   tool .undo         = false;
+   tool .tools        = new MFString ("TRANSLATE");
+   tool .yAxisDisplay = false;
+   tool .zAxisDisplay = false;
+   tool .centerTool   = false;
+   tool .bboxEvents   = false;
+   tool .bboxDisplay  = false;
 }
 
 async function set_minBackActive (value)
@@ -491,16 +489,15 @@ async function set_minFrontTime ()
    Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_minFrontActive");
 
-   tool .selected      = selected;
-   tool .group         = "NONE";
-   tool .undo          = false;
-   tool .tools         = new MFString ("TRANSLATE");
-   tool .yAxisDisplay  = false;
-   tool .zAxisDisplay  = false;
-   tool .centerTool    = false;
-   tool .centerDisplay = false;
-   tool .bboxEvents    = false;
-   tool .bboxDisplay   = false;
+   tool .selected     = selected;
+   tool .group        = "NONE";
+   tool .undo         = false;
+   tool .tools        = new MFString ("TRANSLATE");
+   tool .yAxisDisplay = false;
+   tool .zAxisDisplay = false;
+   tool .centerTool   = false;
+   tool .bboxEvents   = false;
+   tool .bboxDisplay  = false;
 }
 
 async function set_minFrontActive (value)
@@ -565,16 +562,15 @@ async function set_maxBackTime ()
    Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_maxBackActive");
 
-   tool .selected      = selected;
-   tool .group         = "NONE";
-   tool .undo          = false;
-   tool .tools         = new MFString ("TRANSLATE");
-   tool .xAxisDisplay  = false;
-   tool .zAxisDisplay  = false;
-   tool .centerTool    = false;
-   tool .centerDisplay = false;
-   tool .bboxEvents    = false;
-   tool .bboxDisplay   = false;
+   tool .selected     = selected;
+   tool .group        = "NONE";
+   tool .undo         = false;
+   tool .tools        = new MFString ("TRANSLATE");
+   tool .xAxisDisplay = false;
+   tool .zAxisDisplay = false;
+   tool .centerTool   = false;
+   tool .bboxEvents   = false;
+   tool .bboxDisplay  = false;
 }
 
 async function set_maxBackActive (value)
@@ -639,16 +635,15 @@ async function set_maxFrontTime ()
    Browser .addRoute (this, "selected", tool, "selected");
    Browser .addRoute (tool, "isActive", this, "set_maxFrontActive");
 
-   tool .selected      = selected;
-   tool .group         = "NONE";
-   tool .undo          = false;
-   tool .tools         = new MFString ("TRANSLATE");
-   tool .xAxisDisplay  = false;
-   tool .zAxisDisplay  = false;
-   tool .centerTool    = false;
-   tool .centerDisplay = false;
-   tool .bboxEvents    = false;
-   tool .bboxDisplay   = false;
+   tool .selected     = selected;
+   tool .group        = "NONE";
+   tool .undo         = false;
+   tool .tools        = new MFString ("TRANSLATE");
+   tool .xAxisDisplay = false;
+   tool .zAxisDisplay = false;
+   tool .centerTool   = false;
+   tool .bboxEvents   = false;
+   tool .bboxDisplay  = false;
 }
 
 async function set_maxFrontActive (value)

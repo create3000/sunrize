@@ -14,7 +14,7 @@
     <meta name='created' content='Fri, 29 Aug 2014 13:13:27 GMT'/>
     <meta name='creator' content='Holger Seelig'/>
     <meta name='generator' content='Sunrize X3D Editor V2.8.2, https://create3000.github.io/sunrize/'/>
-    <meta name='modified' content='Wed, 16 Dec 2026 22:43:54 GMT'/>
+    <meta name='modified' content='Wed, 16 Dec 2026 22:49:05 GMT'/>
   </head>
   <Scene>
     <ExternProtoDeclare name='BooleanSwitch' url='"BooleanSwitch.x3d#BooleanSwitch"'>
@@ -628,6 +628,9 @@
                 </Group>
               </Switch>
               <ScreenGroup DEF='BBoxCenterPoint'>
+                <IS>
+                  <connect nodeField='visible' protoField='centerDisplay'/>
+                </IS>
                 <Transform
                     scale='0.6666667 0.6666667 0.6666667'>
                   <ProtoInstance name='BooleanSwitch' DEF='_16'>
@@ -669,7 +672,7 @@
             </Transform>
             <Group DEF='Center'>
               <IS>
-                <connect nodeField='visible' protoField='centerDisplay'/>
+                <connect nodeField='visible' protoField='centerTool'/>
               </IS>
               <ProtoInstance name='BooleanSwitch' DEF='CenterLine'>
                 <fieldValue name='children'>
@@ -1851,6 +1854,7 @@ async function set_toggleCenterTool ()
    tool .undo          = false;
    tool .tools         = new MFString ("TRANSLATE");
    tool .centerDisplay = false;
+   tool .centerTool    = false;
    tool .bboxDisplay   = false;
 }
 
