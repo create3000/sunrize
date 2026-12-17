@@ -6,6 +6,9 @@ const
 
 class X3DGeometryNodeTool extends X3DNodeTool
 {
+   #linesCoord;
+   #pointsCoord;
+
    async initializeTool (type)
    {
       await super .loadTool ("tool", __dirname, "X3DGeometryNodeTool.x3d");
@@ -18,8 +21,8 @@ class X3DGeometryNodeTool extends X3DNodeTool
 
       this .node ._rebuild .addInterest ("set_toolRebuildGeometry", this);
 
-      this .tool .linesCoord  = this .getToolScene () .createNode ("CoordinateDouble");
-      this .tool .pointsCoord = this .getToolScene () .createNode ("CoordinateDouble");
+      this .#linesCoord  = this .getToolScene () .createNode ("CoordinateDouble");
+      this .#pointsCoord = this .getToolScene () .createNode ("CoordinateDouble");
 
       this .set_toolRebuildGeometry ();
    }
@@ -41,9 +44,22 @@ class X3DGeometryNodeTool extends X3DNodeTool
             this .tool .pointsDisplay = true;
             this .tool .linesDisplay  = false;
 
-            const points = this .node .getVertices () .filter ((_, i) => i % 4 < 3);
+            const coord = this .getCoord ?.();
 
-            this .tool .pointsCoord .point = points;
+            if (coord)
+            {
+               this .tool .pointsCoord = coord;
+
+               this .addExternalNode (this .tool .pointsCoord);
+            }
+            else
+            {
+               const points = this .node .getVertices () .filter ((_, i) => i % 4 < 3);
+
+               this .#pointsCoord .point = points;
+               this .tool .pointsCoord   = this .#pointsCoord;
+            }
+
             break;
          }
          case 2:
@@ -52,21 +68,51 @@ class X3DGeometryNodeTool extends X3DNodeTool
             this .tool .pointsDisplay = false;
             this .tool .linesDisplay  = true;
 
-            const
-               points    = this .node .getVertices () .filter ((_, i) => i % 4 < 3),
-               numPoints = points .length / 3;
+            const coord = this .getCoord ?.();
 
-            if (numPoints !== this .tool .linesCoord .point .length)
+            if (coord)
             {
-               const coordIndex = [ ];
+               const
+                  numPoints    = this .node .getVertices () .length / 4,
+                  coordIndices = this .getCoordIndices (),
+                  coordIndex   = [ ];
 
                for (let i = 0; i < numPoints; i += 3)
-                  coordIndex .push (i, i + 1, i + 2, i, -1);
+               {
+                  coordIndex .push (
+                     coordIndices [i],
+                     coordIndices [i + 1],
+                     coordIndices [i + 2],
+                     coordIndices [i],
+                     -1,
+                  );
+               }
 
                this .tool .set_linesCoordIndex = coordIndex;
+               this .tool .linesCoord          = coord;
+
+               this .addExternalNode (this .tool .linesCoord);
+            }
+            else
+            {
+               const
+                  points    = this .node .getVertices () .filter ((_, i) => i % 4 < 3),
+                  numPoints = points .length / 3;
+
+               if (numPoints !== this .#linesCoord .point .length)
+               {
+                  const coordIndex = [ ];
+
+                  for (let i = 0; i < numPoints; i += 3)
+                     coordIndex .push (i, i + 1, i + 2, i, -1);
+
+                  this .tool .set_linesCoordIndex = coordIndex;
+               }
+
+               this .#linesCoord .point = points;
+               this .tool .linesCoord   = this .#linesCoord;
             }
 
-            this .tool .linesCoord .point = points;
             break;
          }
       }
