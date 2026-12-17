@@ -2599,6 +2599,9 @@ module .exports = class OutlineEditor extends OutlineRouteGraph
    {
       const toolNode = node .getTool ?.();
 
+      if (!toolNode ?.tool ?.selected)
+         return;
+
       if (!toolNode ?.tool ?.undo)
          return;
 
@@ -2661,6 +2664,9 @@ module .exports = class OutlineEditor extends OutlineRouteGraph
    endUndoSetFieldValue (node, field)
    {
       const toolNode = node .getTool ?.();
+
+      if (!toolNode ?.tool ?.selected)
+         return;
 
       if (!toolNode ?.tool ?.undo)
          return;
