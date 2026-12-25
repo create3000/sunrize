@@ -49,8 +49,10 @@ class X3DGeometryNodeTool extends X3DNodeTool
             if (coord)
             {
                this .tool .pointsCoord = coord;
+               this .tool .targets     = this .getTargets ();
 
                this .addExternalNode (this .tool .pointsCoord);
+               this .addExternalNode (this .tool .targets);
             }
             else
             {
@@ -58,6 +60,7 @@ class X3DGeometryNodeTool extends X3DNodeTool
 
                this .#pointsCoord .point = points;
                this .tool .pointsCoord   = this .#pointsCoord;
+               this .tool .targets       = null;
             }
 
             break;
@@ -90,8 +93,10 @@ class X3DGeometryNodeTool extends X3DNodeTool
 
                this .tool .set_linesCoordIndex = coordIndex;
                this .tool .linesCoord          = coord;
+               this .tool .targets             = this .getTargets ();
 
                this .addExternalNode (this .tool .linesCoord);
+               this .addExternalNode (this .tool .targets);
             }
             else
             {
@@ -111,6 +116,7 @@ class X3DGeometryNodeTool extends X3DNodeTool
 
                this .#linesCoord .point = points;
                this .tool .linesCoord   = this .#linesCoord;
+               this .tool .targets      = null;
             }
 
             break;

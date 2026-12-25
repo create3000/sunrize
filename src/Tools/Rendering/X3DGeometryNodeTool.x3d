@@ -7,8 +7,8 @@
     <meta name='created' content='Tue, 28 Nov 2023 21:59:27 GMT'/>
     <meta name='comment' content='Rise and Shine'/>
     <meta name='creator' content='Holger Seelig'/>
-    <meta name='generator' content='Sunrize X3D Editor V2.8.2, https://create3000.github.io/sunrize/'/>
-    <meta name='modified' content='Thu, 17 Dec 2026 11:45:04 GMT'/>
+    <meta name='generator' content='Sunrize X3D Editor V2.8.3, https://create3000.github.io/sunrize/'/>
+    <meta name='modified' content='Fri, 25 Dec 2026 21:21:30 GMT'/>
   </head>
   <Scene>
     <ProtoDeclare name='X3DGeometryNodeTool'>
@@ -26,6 +26,7 @@
         <field accessType='inputOutput' type='SFFloat' name='pointSize' value='5'/>
         <field accessType='inputOutput' type='SFColor' name='pointsColor' value='1 1 1'/>
         <field accessType='inputOutput' type='SFNode' name='pointsCoord'/>
+        <field accessType='inputOutput' type='SFNode' name='targets'/>
         <field accessType='inputOnly' type='MFNode' name='addChildren'/>
         <field accessType='inputOnly' type='MFNode' name='removeChildren'/>
       </ProtoInterface>
@@ -64,6 +65,7 @@
                 <IS>
                   <connect nodeField='set_coordIndex' protoField='set_linesCoordIndex'/>
                   <connect nodeField='coord' protoField='linesCoord'/>
+                  <connect nodeField='targets' protoField='targets'/>
                 </IS>
               </IndexedLineSet>
             </Shape>
@@ -91,6 +93,7 @@
               <PointSet>
                 <IS>
                   <connect nodeField='coord' protoField='pointsCoord'/>
+                  <connect nodeField='targets' protoField='targets'/>
                 </IS>
               </PointSet>
             </Shape>
